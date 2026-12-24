@@ -8,7 +8,7 @@ export default function Section({ id, index, eyebrow, title, intro, children, cl
       id={id}
       tabIndex={-1}
       aria-labelledby={headingId}
-      className={`scroll-mt-20 py-20 sm:py-28 ${className}`}
+      className={`py-20 sm:py-28 ${className}`}
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>

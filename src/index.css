@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+/*
+  Theme. The page follows the OS light/dark preference by default.
+  The toggle overrides it by changing <meta name="color-scheme">,
+  which is mapped back to the `color-scheme` property below, so every
+  light-dark() colour follows the override.
+*/
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+}
+
+/* `dark:` = rendered in dark mode, whether from the OS or the toggle. */
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name='color-scheme'][content='dark']) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(> head > meta[name='color-scheme'][content='light'])) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: light-dark(#f7f9f9, #0a1113);
+  --color-surface: light-dark(#ffffff, #101a1d);
+  --color-surface-2: light-dark(#eef3f3, #152226);
+  --color-line: light-dark(#d9e3e4, #213238);
+  --color-ink: light-dark(#0e1a1c, #e5eeef);
+  --color-muted: light-dark(#4a5b5f, #9fb2b6);
+  --color-accent: light-dark(#0f766e, #2dd4bf);
+  --color-accent-strong: light-dark(#115e59, #5eead4);
+  --color-on-accent: light-dark(#ffffff, #04211f);
+  --color-accent-soft: light-dark(#e3f6f3, #10302d);
+  --color-chart-2: light-dark(#94a3b8, #4b5f66);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Sections receive focus after nav links; don't draw a ring around them. */
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+/* Reusable component utilities (usable in className and with @apply). */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-on-accent hover:bg-accent-strong;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-surface text-ink hover:border-accent hover:text-accent;
+}
+@utility btn-sm {
+  @apply min-h-10 px-3.5 text-[0.8125rem];
+}
+@utility tag {
+  @apply inline-flex items-center rounded-md border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility eyebrow {
+  @apply font-mono text-xs font-medium tracking-wider text-accent uppercase;
+}
+
+/* Subtle dot grid used behind the hero. */
+.bg-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-muted) 28%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .tag,
+  .card {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,146 +1,174 @@
 import { m } from 'framer-motion'
-import { ArrowRight, Download, Mail, MapPin } from 'lucide-react'
-import {
-  awards,
-  certifications,
-  contact,
-  education,
-  highlights,
-  profile,
-  projects,
-} from '../../data/content.js'
+import { ArrowRight, Download, Mail } from 'lucide-react'
+import { contact, highlights, profile, projects } from '../../data/content.js'
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx'
 import ExternalLink from '../ui/ExternalLink.jsx'
 import ProjectVisual from '../ui/ProjectVisual.jsx'
 
-// Screens in the 3D stack: back, middle, front.
-const STACK = ['StockSense', 'MarketLens', 'SellThru']
-  .map((name) => projects.find((p) => p.name === name))
-  .filter(Boolean)
+const stockSense = projects.find((p) => p.name === 'StockSense')
+const stat = (label) => highlights.find((h) => h.label === label)
 
-// Frames rise into place one after another (same markup on server and client;
-// reduced-motion users get the final state from the data-motion-fade rule).
+// Bento tiles rise in one after another. Same markup on server and client;
+// reduced-motion users get the final state from the data-motion-fade rule.
 const rise = (delay) => ({
   'data-motion-fade': '',
-  initial: { opacity: 0, y: 40 },
+  initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, delay, ease: [0.2, 0.8, 0.2, 1] },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
 })
 
-function Stage() {
-  const { heroCallout } = profile
+const iconLink =
+  'inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink no-underline transition-colors hover:border-accent hover:bg-accent-soft'
+
+/** Small decorative forecast chart: actual line, dashed forecast and a confidence band. */
+function MiniChart() {
+  const actual = 'M4 70 L24 62 L44 66 L64 50 L84 54 L104 36 L124 42'
+  const forecast = 'M124 42 L144 34 L164 26'
   return (
-    <div className="stage" aria-hidden="true">
-      <div className="rig">
-        {/* Outer element holds the CSS 3D position; the inner one animates, so the two transforms never clash. */}
-        {STACK.map((project, i) => (
-          <div key={project.name} className={`layer w${i + 1}`}>
-            <m.div {...rise(i * 0.08)}>
-              <ProjectVisual project={project} eager sizes="(max-width: 900px) 90vw, 520px" />
-            </m.div>
-          </div>
-        ))}
-        <div className="callout">
-          <m.div {...rise(0.3)}>
-            <b>{heroCallout.title}</b>
-            {heroCallout.text}
-          </m.div>
-        </div>
-      </div>
+    <svg viewBox="0 0 168 84" className="mt-3 h-auto w-full" aria-hidden="true">
+      {[20, 42, 64].map((y) => (
+        <line key={y} x1="0" x2="168" y1={y} y2={y} stroke="var(--color-line)" />
+      ))}
+      <path d="M124 42 L144 26 L164 14 L164 40 L144 44 Z" fill="var(--color-accent)" opacity="0.3" />
+      <m.path
+        d={actual}
+        fill="none"
+        stroke="var(--color-accent-ink)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        data-motion-draw=""
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 1.4, delay: 0.4, ease: 'easeInOut' }}
+      />
+      <path
+        d={forecast}
+        fill="none"
+        stroke="var(--color-accent-ink)"
+        strokeWidth="3"
+        strokeDasharray="5 5"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="124"
+        cy="42"
+        r="4.5"
+        fill="var(--color-accent)"
+        stroke="var(--color-accent-ink)"
+        strokeWidth="2"
+      />
+    </svg>
+  )
+}
+
+function Bento() {
+  const lstm = stat('LSTM models')
+  const platforms = stat('Platforms')
+  const cert = stat('Certified')
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      {/* Real project screenshot */}
+      <m.figure className="card col-span-2 p-3" {...rise(0)}>
+        <ProjectVisual project={stockSense} eager sizes="(max-width: 1024px) 92vw, 520px" />
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1">
+          <span className="font-bold">{stockSense.name}</span>
+          <span className="chip">{stockSense.tagline}</span>
+        </figcaption>
+      </m.figure>
+
+      {lstm && (
+        <m.div
+          className="rounded-3xl bg-accent p-5 text-on-accent shadow-[var(--shadow-card)]"
+          {...rise(0.1)}
+        >
+          <p className="text-4xl font-extrabold tracking-tight">{lstm.value}</p>
+          <p className="mt-1 text-sm font-semibold">{lstm.caption}</p>
+        </m.div>
+      )}
+
+      <m.div className="card p-5" {...rise(0.18)}>
+        <p className="text-sm font-bold">Forecasting</p>
+        <MiniChart />
+      </m.div>
+
+      {platforms && (
+        <m.div className="card p-5" {...rise(0.26)}>
+          <p className="text-4xl font-extrabold tracking-tight">{platforms.value}</p>
+          <p className="mt-1 text-sm font-semibold text-soft">{platforms.caption}</p>
+        </m.div>
+      )}
+
+      {cert && (
+        <m.div className="rounded-3xl bg-ink p-5 text-white shadow-[var(--shadow-card)]" {...rise(0.34)}>
+          <p className="text-2xl font-extrabold tracking-tight text-accent sm:text-3xl">{cert.value}</p>
+          <p className="mt-1 text-sm font-semibold text-white/80">{cert.caption}</p>
+        </m.div>
+      )}
     </div>
   )
 }
 
 export default function Hero() {
   return (
-    <>
-      <section id="top" tabIndex={-1} className="hero">
-        <div className="wrap">
-          {/* The h1 is the LCP element, so the text column is not animated in. */}
-          <div>
-            <span className="pill-tag">
-              <MapPin size={15} aria-hidden="true" />
-              {profile.location}
+    <section id="top" tabIndex={-1} className="relative -mt-20 overflow-hidden pt-20">
+      <div className="glow-hero pointer-events-none absolute inset-0" aria-hidden="true" />
+
+      <div className="container-x relative grid items-center gap-12 pt-10 pb-20 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24">
+        {/* The h1 is the LCP element, so the text column is not animated in. */}
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1.5 text-sm font-semibold text-soft shadow-sm">
+            <span aria-hidden="true" className="relative flex size-2.5">
+              <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping" />
+              <span className="relative size-2.5 rounded-full bg-accent ring-2 ring-accent-ink/30" />
             </span>
-            <h1 className="h">{profile.name}</h1>
-            <p className="role">{profile.headline}</p>
-            <p className="lede">{profile.summary}</p>
+            {profile.location}
+          </p>
 
-            <div className="row">
-              <a href="#projects" className="btn go">
-                View projects
-                <ArrowRight size={17} aria-hidden="true" className="nudge" />
-              </a>
-              <a href={profile.cvUrl} download={profile.cvFileName} className="btn line">
-                <Download size={17} aria-hidden="true" />
-                Download CV
-              </a>
-            </div>
+          <h1 className="mt-6 text-5xl font-extrabold sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+            {profile.name}
+          </h1>
+          <p className="mt-5 text-xl font-bold sm:text-2xl">
+            <span className="marker">{profile.headline}</span>
+          </p>
+          <p className="mt-3 font-semibold text-accent-ink">{profile.subheadline}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-soft sm:text-lg">{profile.summary}</p>
 
-            <ul role="list" className="social" aria-label="Profiles">
-              <li>
-                <ExternalLink href={contact.github}>
-                  <GithubIcon size={18} />
-                  GitHub
-                </ExternalLink>
-              </li>
-              <li>
-                <ExternalLink href={contact.linkedin}>
-                  <LinkedinIcon size={18} />
-                  LinkedIn
-                </ExternalLink>
-              </li>
-              <li>
-                <a href={`mailto:${contact.email}`}>
-                  <Mail size={18} aria-hidden="true" />
-                  Email
-                </a>
-              </li>
-            </ul>
-
-            <dl className="stats">
-              {highlights.map((item) => (
-                <div key={item.label}>
-                  <dt className="sr-only">{item.label}</dt>
-                  <dd>
-                    <b>{item.value}</b>
-                    <span>{item.caption}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#projects" className="btn btn-lime">
+              View projects
+              <ArrowRight size={18} aria-hidden="true" className="nudge" />
+            </a>
+            <a href={profile.cvUrl} download={profile.cvFileName} className="btn btn-outline">
+              <Download size={18} aria-hidden="true" />
+              Download CV
+            </a>
           </div>
 
-          <Stage />
-        </div>
-      </section>
-
-      {/* Credentials strip */}
-      <div className="strip">
-        <div className="wrap">
-          <p>Credentials</p>
-          <ul role="list">
-            {education.map((e) => (
-              <li key={e.school}>
-                {e.school}
-                <small>{e.degree}</small>
-              </li>
-            ))}
-            {certifications.map((c) => (
-              <li key={c.title}>
-                Microsoft
-                <small>{c.title}</small>
-              </li>
-            ))}
-            {awards.map((a) => (
-              <li key={a.title}>
-                Chancellor's Award
-                <small>{a.date}</small>
-              </li>
-            ))}
+          <ul role="list" className="mt-8 flex gap-3" aria-label="Profiles">
+            <li>
+              <ExternalLink href={contact.github} className={iconLink}>
+                <GithubIcon size={19} />
+                <span className="sr-only">GitHub</span>
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={contact.linkedin} className={iconLink}>
+                <LinkedinIcon size={19} />
+                <span className="sr-only">LinkedIn</span>
+              </ExternalLink>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} className={iconLink}>
+                <Mail size={19} aria-hidden="true" />
+                <span className="sr-only">Email</span>
+              </a>
+            </li>
           </ul>
         </div>
+
+        <Bento />
       </div>
-    </>
+    </section>
   )
 }

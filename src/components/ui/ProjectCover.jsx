@@ -6,7 +6,7 @@ const C = {
   panel: 'var(--color-surface-2)',
   line: 'var(--color-line)',
   muted: 'var(--color-chart-2)',
-  accent: 'var(--color-accent)',
+  accent: 'var(--color-cover)',
 }
 
 const path = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')

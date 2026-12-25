@@ -17,11 +17,6 @@ export const profile = {
   subheadline: 'Business Intelligence & AI-Driven Analytics',
   // Short tool list shown under the headline in the hero.
   heroStack: ['Python', 'SQL', 'Power BI', 'React', 'FastAPI'],
-  // Small card floating over the project screens in the hero (keep it factual).
-  heroCallout: {
-    title: '17 LSTM models in StockSense',
-    text: 'Forecasts with confidence bands and Buy/Hold/Sell signals.',
-  },
   summary:
     'I build data-driven business solutions, from cleaning and modelling raw data to shipping analytics platforms that support real decisions. I work across Python, SQL, React and FastAPI, with hands-on experience in Power BI reporting, ETL pipelines and ML forecasting (Scikit-learn, PyTorch LSTM).',
   // Put your CV at public/Mahnoor_Javed_CV.pdf (see README).
@@ -64,12 +59,11 @@ export const about = {
   ],
 }
 
-// `color` is the dot colour shown on each skill group.
+// `icon` is one of: chart, brain, code, database.
 export const skills = {
   groups: [
     {
       title: 'Data & Analytics',
-      color: '#4f46e5',
       icon: 'chart',
       items: [
         'Power BI',
@@ -84,13 +78,11 @@ export const skills = {
     },
     {
       title: 'Machine Learning',
-      color: '#0e9f6e',
       icon: 'brain',
       items: ['Scikit-learn', 'PyTorch (LSTM)', 'Time-Series Forecasting', 'Anomaly Detection'],
     },
     {
       title: 'Languages & Frameworks',
-      color: '#c9971b',
       icon: 'code',
       items: [
         'Python',
@@ -106,7 +98,6 @@ export const skills = {
     },
     {
       title: 'Databases & Tools',
-      color: '#5b6b73',
       icon: 'database',
       items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Git/GitHub', 'Jupyter Notebook', 'Postman'],
     },

@@ -86,7 +86,7 @@ export default function seoPlugin({ siteUrl, content }) {
         order: 'post',
         handler(_html, ctx) {
           const font = Object.keys(ctx.bundle ?? {}).find((file) =>
-            /space-grotesk-latin-wght-normal.*\.woff2$/.test(file),
+            /sora-latin-wght-normal.*\.woff2$/.test(file),
           )
           if (!font) return []
           return [

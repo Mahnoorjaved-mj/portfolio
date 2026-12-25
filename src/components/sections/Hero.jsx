@@ -114,18 +114,10 @@ export default function Hero() {
     <section id="top" tabIndex={-1} className="relative -mt-20 overflow-hidden pt-20">
       <div className="glow-hero pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-x relative grid items-center gap-12 pt-10 pb-20 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24">
+      <div className="container-x relative grid items-start gap-12 pt-10 pb-20 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-14 lg:pb-24">
         {/* The h1 is the LCP element, so the text column is not animated in. */}
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1.5 text-sm font-semibold text-soft shadow-sm">
-            <span aria-hidden="true" className="relative flex size-2.5">
-              <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping" />
-              <span className="relative size-2.5 rounded-full bg-accent ring-2 ring-accent-ink/30" />
-            </span>
-            {profile.location}
-          </p>
-
-          <h1 className="mt-6 text-5xl font-extrabold sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+          <h1 className="text-5xl font-extrabold sm:text-6xl lg:text-7xl lg:leading-[1.02]">
             {profile.name}
           </h1>
           <p className="mt-5 text-xl font-bold sm:text-2xl">
@@ -145,26 +137,35 @@ export default function Hero() {
             </a>
           </div>
 
-          <ul role="list" className="mt-8 flex gap-3" aria-label="Profiles">
-            <li>
-              <ExternalLink href={contact.github} className={iconLink}>
-                <GithubIcon size={19} />
-                <span className="sr-only">GitHub</span>
-              </ExternalLink>
-            </li>
-            <li>
-              <ExternalLink href={contact.linkedin} className={iconLink}>
-                <LinkedinIcon size={19} />
-                <span className="sr-only">LinkedIn</span>
-              </ExternalLink>
-            </li>
-            <li>
-              <a href={`mailto:${contact.email}`} className={iconLink}>
-                <Mail size={19} aria-hidden="true" />
-                <span className="sr-only">Email</span>
-              </a>
-            </li>
-          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <ul role="list" className="flex gap-3" aria-label="Profiles">
+              <li>
+                <ExternalLink href={contact.github} className={iconLink}>
+                  <GithubIcon size={19} />
+                  <span className="sr-only">GitHub</span>
+                </ExternalLink>
+              </li>
+              <li>
+                <ExternalLink href={contact.linkedin} className={iconLink}>
+                  <LinkedinIcon size={19} />
+                  <span className="sr-only">LinkedIn</span>
+                </ExternalLink>
+              </li>
+              <li>
+                <a href={`mailto:${contact.email}`} className={iconLink}>
+                  <Mail size={19} aria-hidden="true" />
+                  <span className="sr-only">Email</span>
+                </a>
+              </li>
+            </ul>
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1.5 text-sm font-semibold text-soft shadow-sm">
+              <span aria-hidden="true" className="relative flex size-2.5">
+                <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping" />
+                <span className="relative size-2.5 rounded-full bg-accent ring-2 ring-accent-ink/30" />
+              </span>
+              {profile.location}
+            </p>
+          </div>
         </div>
 
         <Bento />

@@ -1,14 +1,15 @@
 import { LazyMotion, MotionConfig } from 'framer-motion'
-import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import Skills from './components/Skills.jsx'
-import Projects from './components/Projects.jsx'
-import Credentials from './components/Credentials.jsx'
-import Contact from './components/Contact.jsx'
-import Footer from './components/Footer.jsx'
+import Footer from './components/layout/Footer.jsx'
+import Header from './components/layout/Header.jsx'
+import About from './components/sections/About.jsx'
+import Contact from './components/sections/Contact.jsx'
+import Credentials from './components/sections/Credentials.jsx'
+import Hero from './components/sections/Hero.jsx'
+import Projects from './components/sections/Projects.jsx'
+import Skills from './components/sections/Skills.jsx'
 
-const loadMotionFeatures = () => import('./motionFeatures.js').then((mod) => mod.default)
+// Animation features are code-split so they never block the first render.
+const loadMotionFeatures = () => import('./lib/motionFeatures.js').then((mod) => mod.default)
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
         >
           Skip to content
         </a>
-        <Navbar />
+        <Header />
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <About />

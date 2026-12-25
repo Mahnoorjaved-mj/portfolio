@@ -1,17 +1,15 @@
 import { ArrowDown, Download, Mail, MapPin } from 'lucide-react'
-import { contact, profile } from '../data/content.js'
-import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx'
+import { contact, profile } from '../../data/content.js'
+import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx'
+import ExternalLink from '../ui/ExternalLink.jsx'
 import HeroChart from './HeroChart.jsx'
 
-export default function Hero() {
-  const links = [
-    { href: contact.github, label: 'GitHub', Icon: GithubIcon },
-    { href: contact.linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
-    { href: `mailto:${contact.email}`, label: 'Email', Icon: Mail },
-  ]
+const iconLinkClass =
+  'inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-accent'
 
+export default function Hero() {
   return (
-    <section id="top" tabIndex={-1} aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section id="top" tabIndex={-1} className="relative overflow-hidden">
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-20 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-24 lg:pb-24">
         <div>
@@ -20,16 +18,14 @@ export default function Hero() {
             {profile.location}
           </p>
 
-          <h1 id="hero-title" className="mt-6 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-            {profile.name}
-          </h1>
+          <h1 className="mt-6 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">{profile.name}</h1>
           <p className="mt-5 font-display text-xl font-medium sm:text-2xl">{profile.headline}</p>
           <p className="mt-2 text-base text-muted sm:text-lg">{profile.subheadline}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Core tools">
-            {profile.heroStack.map((s) => (
-              <li key={s} className="tag font-mono">
-                {s}
+          <ul role="list" className="mt-6 flex flex-wrap gap-2" aria-label="Core tools">
+            {profile.heroStack.map((tool) => (
+              <li key={tool} className="tag font-mono">
+                {tool}
               </li>
             ))}
           </ul>
@@ -45,19 +41,25 @@ export default function Hero() {
             </a>
           </div>
 
-          <ul className="mt-8 -ml-2.5 flex items-center gap-1" aria-label="Profiles">
-            {links.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-accent"
-                >
-                  <Icon size={20} aria-hidden="true" />
-                  <span className="sr-only">{label}</span>
-                </a>
-              </li>
-            ))}
+          <ul role="list" className="mt-8 -ml-2.5 flex items-center gap-1" aria-label="Profiles">
+            <li>
+              <ExternalLink href={contact.github} className={iconLinkClass}>
+                <GithubIcon size={20} />
+                <span className="sr-only">GitHub</span>
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={contact.linkedin} className={iconLinkClass}>
+                <LinkedinIcon size={20} />
+                <span className="sr-only">LinkedIn</span>
+              </ExternalLink>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} className={iconLinkClass}>
+                <Mail size={20} aria-hidden="true" />
+                <span className="sr-only">Email</span>
+              </a>
+            </li>
           </ul>
         </div>
 

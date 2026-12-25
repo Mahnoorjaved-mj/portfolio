@@ -1,10 +1,11 @@
-import { useRef } from 'react'
 import { Menu, X } from 'lucide-react'
-import { nav, profile } from '../data/content.js'
-import { useActiveSection } from '../hooks/useActiveSection.js'
+import { useRef } from 'react'
+import { nav, profile } from '../../data/content.js'
+import { useActiveSection } from '../../hooks/useActiveSection.js'
 import ThemeToggle from './ThemeToggle.jsx'
 
-const sectionIds = ['top', ...nav.map((n) => n.id)]
+const SECTION_IDS = ['top', ...nav.map((item) => item.id)]
+const MENU_ID = 'mobile-menu'
 
 function Logo() {
   return (
@@ -20,18 +21,14 @@ function Logo() {
   )
 }
 
-export default function Navbar() {
-  const active = useActiveSection(sectionIds)
+export default function Header() {
+  const active = useActiveSection(SECTION_IDS)
   const menuRef = useRef(null)
-
-  const linkClass = (id) =>
-    `relative rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-accent ${
-      active === id ? 'text-accent' : 'text-muted'
-    }`
+  const current = (id) => (active === id ? 'true' : undefined)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-bg">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Logo />
 
         <nav aria-label="Primary" className="flex items-center gap-2">
@@ -41,14 +38,15 @@ export default function Navbar() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  aria-current={active === item.id ? 'true' : undefined}
-                  className={linkClass(item.id)}
+                  aria-current={current(item.id)}
+                  className="relative block rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-accent aria-[current=true]:text-accent"
                 >
                   {item.label}
+                  {/* Border (not background) so the indicator survives forced-colors mode */}
                   {active === item.id && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent"
+                      className="absolute inset-x-3 -bottom-px border-b-2 border-accent"
                     />
                   )}
                 </a>
@@ -58,17 +56,18 @@ export default function Navbar() {
 
           <ThemeToggle />
 
-          {/* Narrow screens: native popover menu (Esc / click outside close it) */}
+          {/* Narrow screens: native popover (Esc and click outside close it) */}
           <button
             type="button"
-            popoverTarget="mobile-menu"
+            popoverTarget={MENU_ID}
+            aria-controls={MENU_ID}
             className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-surface md:hidden"
           >
             <Menu size={18} aria-hidden="true" />
             <span className="sr-only">Menu</span>
           </button>
           <div
-            id="mobile-menu"
+            id={MENU_ID}
             ref={menuRef}
             popover="auto"
             className="fixed inset-auto top-[4.5rem] right-4 m-0 w-[min(18rem,calc(100dvw-2rem))] rounded-2xl border border-line bg-surface p-2 text-ink shadow-xl backdrop:bg-black/20 md:hidden"
@@ -77,7 +76,7 @@ export default function Navbar() {
               <span className="eyebrow">Navigate</span>
               <button
                 type="button"
-                popoverTarget="mobile-menu"
+                popoverTarget={MENU_ID}
                 popoverTargetAction="hide"
                 className="inline-flex size-9 items-center justify-center rounded-lg hover:text-accent"
               >
@@ -90,11 +89,9 @@ export default function Navbar() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    aria-current={active === item.id ? 'true' : undefined}
+                    aria-current={current(item.id)}
                     onClick={() => menuRef.current?.hidePopover?.()}
-                    className={`flex min-h-11 items-center rounded-lg px-3 text-base font-medium hover:bg-surface-2 ${
-                      active === item.id ? 'text-accent' : ''
-                    }`}
+                    className="flex min-h-11 items-center rounded-lg border-s-2 border-transparent px-3 text-base font-medium hover:bg-surface-2 aria-[current=true]:border-accent aria-[current=true]:font-semibold aria-[current=true]:text-accent"
                   >
                     {item.label}
                   </a>

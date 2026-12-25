@@ -1,9 +1,9 @@
 import { BarChart3, BookOpen, BrainCircuit, Code2, Database } from 'lucide-react'
-import { skills } from '../data/content.js'
-import Reveal from './Reveal.jsx'
-import Section from './Section.jsx'
+import { skills } from '../../data/content.js'
+import Reveal from '../ui/Reveal.jsx'
+import Section from '../ui/Section.jsx'
 
-const icons = { chart: BarChart3, brain: BrainCircuit, code: Code2, database: Database }
+const ICONS = { chart: BarChart3, brain: BrainCircuit, code: Code2, database: Database }
 
 export default function Skills() {
   const { coursework } = skills
@@ -17,7 +17,7 @@ export default function Skills() {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         {skills.groups.map((group, i) => {
-          const Icon = icons[group.icon] ?? Code2
+          const Icon = ICONS[group.icon] ?? Code2
           return (
             <Reveal key={group.title} delay={i * 0.05} className="card p-6">
               <h3 className="flex items-center gap-3 text-lg font-semibold">
@@ -26,7 +26,7 @@ export default function Skills() {
                 </span>
                 {group.title}
               </h3>
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul role="list" className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li key={item} className="tag">
                     {item}
@@ -47,7 +47,7 @@ export default function Skills() {
             </h3>
             <p className="mt-1 text-sm text-muted">{coursework.note}</p>
           </div>
-          <ul className="flex flex-wrap gap-2" aria-label={coursework.title}>
+          <ul role="list" className="flex flex-wrap gap-2" aria-label={coursework.title}>
             {coursework.items.map((item) => (
               <li key={item} className="tag bg-transparent text-muted">
                 {item}

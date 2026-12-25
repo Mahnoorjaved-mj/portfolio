@@ -48,6 +48,14 @@
   --color-chart-2: light-dark(#94a3b8, #4b5f66);
 }
 
+/* Stronger borders for users who ask for more contrast. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: light-dark(#7d8f93, #6b8389);
+    --color-muted: light-dark(#334246, #c1d0d3);
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -63,6 +71,9 @@
   body {
     @apply bg-bg font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
+    /* Match fallback fonts to the web font's x-height to avoid layout shift while fonts load.
+       Values are the measured x-height ratios of Inter (0.55) and Space Grotesk (0.49). */
+    font-size-adjust: 0.55;
   }
 
   h1,
@@ -72,7 +83,16 @@
     text-wrap: balance;
   }
 
-  p {
+  :where(h1, h2, h3, .font-display) {
+    font-size-adjust: 0.49;
+  }
+
+  :where(.font-mono) {
+    font-size-adjust: none;
+  }
+
+  p,
+  li {
     text-wrap: pretty;
   }
 
@@ -88,17 +108,38 @@
   section[tabindex='-1']:focus {
     outline: none;
   }
+
+  /* Popover fallback: keep menus hidden until the polyfill (loaded in main.jsx) takes over. */
+  @supports not selector(:popover-open) {
+    [popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  /* Reduced motion: show animated content in its final state (no fades, slides or line drawing). */
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-motion-fade] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    [data-motion-draw] {
+      stroke-dasharray: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
 }
 
 /* Reusable component utilities (usable in className and with @apply). */
+/* Transparent border keeps button outlines visible in forced-colors (high contrast) mode. */
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent px-5 text-sm font-semibold transition-colors;
 }
 @utility btn-primary {
   @apply btn bg-accent text-on-accent hover:bg-accent-strong;
 }
 @utility btn-secondary {
-  @apply btn border border-line bg-surface text-ink hover:border-accent hover:text-accent;
+  @apply btn border-line bg-surface text-ink hover:border-accent hover:text-accent;
 }
 @utility btn-sm {
   @apply min-h-10 px-3.5 text-[0.8125rem];
@@ -121,12 +162,4 @@
   );
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
-}
-
-@media (forced-colors: active) {
-  .btn,
-  .tag,
-  .card {
-    border: 1px solid CanvasText;
-  }
 }

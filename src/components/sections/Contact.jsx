@@ -1,18 +1,17 @@
 import { Mail } from 'lucide-react'
-import { contact } from '../data/content.js'
-import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx'
-import Reveal from './Reveal.jsx'
-import Section from './Section.jsx'
+import { contact } from '../../data/content.js'
+import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx'
+import ExternalLink from '../ui/ExternalLink.jsx'
+import Reveal from '../ui/Reveal.jsx'
+import Section from '../ui/Section.jsx'
+
+const iconLinkClass =
+  'inline-flex size-11 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-accent hover:text-accent'
 
 export default function Contact() {
-  const socials = [
-    { href: contact.linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
-    { href: contact.github, label: 'GitHub', Icon: GithubIcon },
-  ]
-
   return (
     <Section id="contact" index="05" eyebrow="Contact" title="Get in touch" intro={contact.intro}>
-      <Reveal className="card flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <Reveal className="flex flex-col gap-6 card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="min-w-0">
           <p className="font-mono text-xs tracking-wide text-muted uppercase">Email</p>
           <p className="mt-1 font-display text-lg font-semibold break-all sm:text-2xl">{contact.email}</p>
@@ -22,20 +21,19 @@ export default function Contact() {
             <Mail size={16} aria-hidden="true" />
             Send an email
           </a>
-          <ul className="flex gap-2" aria-label="Profiles">
-            {socials.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-accent hover:text-accent"
-                >
-                  <Icon size={20} />
-                  <span className="sr-only">{label} (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
+          <ul role="list" className="flex gap-2" aria-label="Profiles">
+            <li>
+              <ExternalLink href={contact.linkedin} className={iconLinkClass}>
+                <LinkedinIcon size={20} />
+                <span className="sr-only">LinkedIn</span>
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={contact.github} className={iconLinkClass}>
+                <GithubIcon size={20} />
+                <span className="sr-only">GitHub</span>
+              </ExternalLink>
+            </li>
           </ul>
         </div>
       </Reveal>

@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react'
-import { useColorScheme } from '../hooks/useColorScheme.js'
+import { useColorScheme } from '../../hooks/useColorScheme.js'
 
 export default function ThemeToggle() {
   const toggle = useColorScheme()

@@ -1,11 +1,12 @@
-import { Award, BadgeCheck, ExternalLink, GraduationCap } from 'lucide-react'
-import { awards, certifications, education } from '../data/content.js'
-import Reveal from './Reveal.jsx'
-import Section from './Section.jsx'
+import { Award, BadgeCheck, ExternalLink as ExternalLinkIcon, GraduationCap } from 'lucide-react'
+import { awards, certifications, education } from '../../data/content.js'
+import ExternalLink from '../ui/ExternalLink.jsx'
+import Reveal from '../ui/Reveal.jsx'
+import Section from '../ui/Section.jsx'
 
-function CardHeading({ icon: Icon, children }) {
+function CardLabel({ icon: Icon, children }) {
   return (
-    <p className="eyebrow flex items-center gap-2">
+    <p className="flex items-center gap-2 eyebrow">
       <Icon size={16} aria-hidden="true" />
       {children}
     </p>
@@ -22,20 +23,19 @@ export default function Credentials() {
       className="border-y border-line bg-surface-2/50"
     >
       <div className="grid gap-5 lg:grid-cols-3">
-        <Reveal className="card flex flex-col p-6">
-          <CardHeading icon={BadgeCheck}>Certification</CardHeading>
-          {certifications.map((c) => (
-            <div key={c.title} className="mt-4 flex flex-1 flex-col">
-              <h3 className="text-xl font-semibold tracking-tight">{c.title}</h3>
-              <p className="mt-1 text-muted">{c.issuer}</p>
-              <p className="mt-1 font-mono text-xs text-muted">{c.date}</p>
-              {c.verifyUrl && (
+        <Reveal className="flex flex-col card p-6">
+          <CardLabel icon={BadgeCheck}>Certification</CardLabel>
+          {certifications.map((cert) => (
+            <div key={cert.title} className="mt-4 flex flex-1 flex-col">
+              <h3 className="text-xl font-semibold tracking-tight">{cert.title}</h3>
+              <p className="mt-1 text-muted">{cert.issuer}</p>
+              <p className="mt-1 font-mono text-xs text-muted">{cert.date}</p>
+              {cert.verifyUrl && (
                 <div className="mt-auto pt-6">
-                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm">
-                    <ExternalLink size={16} aria-hidden="true" />
+                  <ExternalLink href={cert.verifyUrl} className="btn-secondary btn-sm">
+                    <ExternalLinkIcon size={16} aria-hidden="true" />
                     Verify certificate
-                    <span className="sr-only"> (opens Coursera in a new tab)</span>
-                  </a>
+                  </ExternalLink>
                 </div>
               )}
             </div>
@@ -43,16 +43,16 @@ export default function Credentials() {
         </Reveal>
 
         <Reveal delay={0.05} className="card p-6">
-          <CardHeading icon={GraduationCap}>Education</CardHeading>
-          {education.map((e) => (
-            <div key={e.degree} className="mt-4">
-              <h3 className="text-xl font-semibold tracking-tight">{e.degree}</h3>
-              <p className="mt-1 text-muted">{e.school}</p>
-              <p className="mt-1 font-mono text-xs text-muted">{e.dates}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {e.details.map((d) => (
-                  <li key={d} className="tag">
-                    {d}
+          <CardLabel icon={GraduationCap}>Education</CardLabel>
+          {education.map((entry) => (
+            <div key={entry.degree} className="mt-4">
+              <h3 className="text-xl font-semibold tracking-tight">{entry.degree}</h3>
+              <p className="mt-1 text-muted">{entry.school}</p>
+              <p className="mt-1 font-mono text-xs text-muted">{entry.dates}</p>
+              <ul role="list" className="mt-4 flex flex-wrap gap-2">
+                {entry.details.map((detail) => (
+                  <li key={detail} className="tag">
+                    {detail}
                   </li>
                 ))}
               </ul>
@@ -61,11 +61,11 @@ export default function Credentials() {
         </Reveal>
 
         <Reveal delay={0.1} className="card p-6">
-          <CardHeading icon={Award}>Award</CardHeading>
-          {awards.map((a) => (
-            <div key={a.title} className="mt-4">
-              <h3 className="text-xl font-semibold tracking-tight">{a.title}</h3>
-              <p className="mt-1 font-mono text-xs text-muted">{a.date}</p>
+          <CardLabel icon={Award}>Award</CardLabel>
+          {awards.map((award) => (
+            <div key={award.title} className="mt-4">
+              <h3 className="text-xl font-semibold tracking-tight">{award.title}</h3>
+              <p className="mt-1 font-mono text-xs text-muted">{award.date}</p>
             </div>
           ))}
         </Reveal>

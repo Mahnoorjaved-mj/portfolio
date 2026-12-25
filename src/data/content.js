@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
-// All site text lives here. Edit this file to change content; no component
-// changes are needed. Keep facts accurate: everything below is real.
+// All site content lives here. Edit this file to change text, links and
+// projects; no component changes are needed. Keep every fact accurate.
 // ---------------------------------------------------------------------------
 
 export const profile = {
@@ -22,8 +22,7 @@ export const contact = {
   email: 'mahnoorjaved823@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mahnoor-javed-b84a50270/',
   github: 'https://github.com/Mahnoorjaved-mj',
-  intro:
-    'Email is the best way to reach me. You can also find me on LinkedIn, or browse my code on GitHub.',
+  intro: 'Email is the best way to reach me. You can also find me on LinkedIn, or browse my code on GitHub.',
 }
 
 // Navigation links. `id` must match a section id below.
@@ -37,9 +36,7 @@ export const nav = [
 
 export const about = {
   title: 'Turning raw data into decisions',
-  paragraphs: [
-    profile.summary,
-  ],
+  paragraphs: [profile.summary],
   facts: [
     { label: 'Based in', value: 'Karachi, Pakistan' },
     { label: 'Studying', value: 'BS Computer Science, final year' },
@@ -55,7 +52,16 @@ export const skills = {
     {
       title: 'Data & Analytics',
       icon: 'chart',
-      items: ['Power BI', 'Data Modeling', 'ETL Pipelines', 'EDA', 'Data Cleaning', 'Pandas', 'NumPy', 'Matplotlib'],
+      items: [
+        'Power BI',
+        'Data Modeling',
+        'ETL Pipelines',
+        'EDA',
+        'Data Cleaning',
+        'Pandas',
+        'NumPy',
+        'Matplotlib',
+      ],
     },
     {
       title: 'Machine Learning',
@@ -65,7 +71,17 @@ export const skills = {
     {
       title: 'Languages & Frameworks',
       icon: 'code',
-      items: ['Python', 'SQL', 'JavaScript', 'React', 'FastAPI', 'SQLAlchemy', 'Node.js', 'Flask', 'REST APIs'],
+      items: [
+        'Python',
+        'SQL',
+        'JavaScript',
+        'React',
+        'FastAPI',
+        'SQLAlchemy',
+        'Node.js',
+        'Flask',
+        'REST APIs',
+      ],
     },
     {
       title: 'Databases & Tools',
@@ -81,21 +97,31 @@ export const skills = {
 }
 
 // Projects. Leave `live` empty ('') to hide the Live button.
-// Screenshots: replace the placeholder files in public/projects/ (same filename,
-// 16:10 ratio, e.g. 1600x1000) or point `image` at a new file.
+// `image` is a file name in src/assets/projects/ (png, jpg, jpeg or webp). Use a 16:10
+// screenshot, ideally 1600x1000; the build creates optimised AVIF/WebP versions automatically.
 export const projects = [
   {
     name: 'MarketLens',
     tagline: 'Business & Sales Intelligence Platform',
     dates: 'Jan – Apr 2026',
-    stack: ['React', 'Vite', 'Tailwind', 'Recharts', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Scikit-learn', 'Power BI'],
+    stack: [
+      'React',
+      'Vite',
+      'Tailwind',
+      'Recharts',
+      'FastAPI',
+      'SQLAlchemy',
+      'PostgreSQL',
+      'Scikit-learn',
+      'Power BI',
+    ],
     bullets: [
       'BI platform for sales, customer, product and KPI analysis with ML revenue forecasting and automatic anomaly detection.',
       'Built the ETL pipeline and delivered dual reporting: an interactive React dashboard plus an executive Power BI report (.pbix).',
     ],
     github: 'https://github.com/Mahnoorjaved-mj/MarketLens',
     live: 'https://market-lens-sigma-eight.vercel.app',
-    image: '/projects/marketlens.png',
+    image: 'marketlens.png',
     imageAlt: 'Screenshot of the MarketLens business and sales intelligence dashboard',
   },
   {
@@ -109,7 +135,7 @@ export const projects = [
     ],
     github: 'https://github.com/Mahnoorjaved-mj/Stock-Market',
     live: '',
-    image: '/projects/stocksense.png',
+    image: 'stocksense.png',
     imageAlt: 'Screenshot of the StockSense stock analytics and forecasting platform',
   },
   {
@@ -123,7 +149,7 @@ export const projects = [
     ],
     github: 'https://github.com/Mahnoorjaved-mj/SellThru',
     live: 'https://sell-thru.vercel.app',
-    image: '/projects/sellthru.png',
+    image: 'sellthru.png',
     imageAlt: 'Screenshot of the SellThru AI sales forecasting dashboard',
   },
   {
@@ -137,7 +163,7 @@ export const projects = [
     ],
     github: 'https://github.com/Mahnoorjaved-mj/Budgetwise-Spending-Analysis',
     live: '',
-    image: '/projects/budgetwise.png',
+    image: 'budgetwise.png',
     imageAlt: 'Screenshot of the BudgetWise Power BI household spending dashboard',
   },
 ]

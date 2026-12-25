@@ -114,7 +114,7 @@ export default function Hero() {
     <section id="top" tabIndex={-1} className="relative -mt-20 overflow-hidden pt-20">
       <div className="glow-hero pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-x relative grid items-start gap-12 pt-10 pb-20 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-14 lg:pb-24">
+      <div className="container-x relative grid items-start gap-12 pt-14 pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
         {/* The h1 is the LCP element, so the text column is not animated in. */}
         <div>
           <h1 className="text-5xl font-extrabold sm:text-6xl lg:text-7xl lg:leading-[1.02]">

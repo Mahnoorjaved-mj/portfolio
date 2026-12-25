@@ -13,7 +13,7 @@ export default function Hero() {
     <section id="top" tabIndex={-1} className="relative overflow-hidden">
       <div className="bg-hero pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-6xl px-5 pt-14 pb-20 sm:px-8 sm:pt-20 lg:pt-24 lg:pb-24">
+      <div className="relative mx-auto max-w-6xl px-5 pt-8 pb-16 sm:px-8 sm:pt-12 lg:pt-14 lg:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           {/* The h1 is the LCP element, so the text column is not animated in. */}
           <div>

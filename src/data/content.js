@@ -35,7 +35,6 @@ export const contact = {
 export const highlights = [
   { value: '3', label: 'Platforms', caption: 'Full-stack analytics platforms built' },
   { value: '17', label: 'LSTM models', caption: 'PyTorch models trained for StockSense' },
-  { value: '3.24', label: 'CGPA', caption: 'Out of 4.00, BS Computer Science' },
   { value: 'Power BI', label: 'Certified', caption: 'Data Modeling, Microsoft via Coursera' },
 ]
 

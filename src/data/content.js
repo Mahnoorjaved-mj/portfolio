@@ -1,0 +1,194 @@
+// ---------------------------------------------------------------------------
+// All site content lives here. Edit this file to change text, links and
+// projects; no component changes are needed. Keep every fact accurate.
+// ---------------------------------------------------------------------------
+
+export const profile = {
+  name: 'Mahnoor Javed',
+  initials: 'MJ',
+  location: 'Karachi, Pakistan',
+  headline: 'Data Analyst & Full-Stack Developer',
+  subheadline: 'Business Intelligence & AI-Driven Analytics',
+  // Short tool list shown under the headline in the hero.
+  heroStack: ['Python', 'SQL', 'Power BI', 'React', 'FastAPI'],
+  summary:
+    'I build data-driven business solutions, from cleaning and modelling raw data to shipping analytics platforms that support real decisions. I work across Python, SQL, React and FastAPI, with hands-on experience in Power BI reporting, ETL pipelines and ML forecasting (Scikit-learn, PyTorch LSTM).',
+  // Put your CV at public/Mahnoor_Javed_CV.pdf (see README).
+  cvUrl: '/Mahnoor_Javed_CV.pdf',
+  cvFileName: 'Mahnoor_Javed_CV.pdf',
+}
+
+export const contact = {
+  email: 'mahnoorjaved823@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/mahnoor-javed-b84a50270/',
+  github: 'https://github.com/Mahnoorjaved-mj',
+  intro: 'Email is the best way to reach me. You can also find me on LinkedIn, or browse my code on GitHub.',
+}
+
+// Navigation links. `id` must match a section id below.
+export const nav = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
+]
+
+export const about = {
+  title: 'Turning raw data into decisions',
+  paragraphs: [profile.summary],
+  facts: [
+    { label: 'Based in', value: 'Karachi, Pakistan' },
+    { label: 'Studying', value: 'BS Computer Science, final year' },
+    { label: 'University', value: 'Muhammad Ali Jinnah University' },
+    { label: 'CGPA', value: '3.24 / 4.00' },
+    { label: 'Award', value: "Chancellor's Award for Academic Excellence (Spring 2024)" },
+  ],
+}
+
+// `icon` is one of: chart, brain, code, database (see components/Skills.jsx).
+export const skills = {
+  groups: [
+    {
+      title: 'Data & Analytics',
+      icon: 'chart',
+      items: [
+        'Power BI',
+        'Data Modeling',
+        'ETL Pipelines',
+        'EDA',
+        'Data Cleaning',
+        'Pandas',
+        'NumPy',
+        'Matplotlib',
+      ],
+    },
+    {
+      title: 'Machine Learning',
+      icon: 'brain',
+      items: ['Scikit-learn', 'PyTorch (LSTM)', 'Time-Series Forecasting', 'Anomaly Detection'],
+    },
+    {
+      title: 'Languages & Frameworks',
+      icon: 'code',
+      items: [
+        'Python',
+        'SQL',
+        'JavaScript',
+        'React',
+        'FastAPI',
+        'SQLAlchemy',
+        'Node.js',
+        'Flask',
+        'REST APIs',
+      ],
+    },
+    {
+      title: 'Databases & Tools',
+      icon: 'database',
+      items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Git/GitHub', 'Jupyter Notebook', 'Postman'],
+    },
+  ],
+  coursework: {
+    title: 'Coursework exposure',
+    note: 'Studied in university coursework, not used in project work yet.',
+    items: ['Hadoop', 'Spark', 'Hive', 'Airflow'],
+  },
+}
+
+// Projects. Leave `live` empty ('') to hide the Live button.
+// `image` is a file name in src/assets/projects/ (png, jpg, jpeg or webp). Use a 16:10
+// screenshot, ideally 1600x1000; the build creates optimised AVIF/WebP versions automatically.
+export const projects = [
+  {
+    name: 'MarketLens',
+    tagline: 'Business & Sales Intelligence Platform',
+    dates: 'Jan – Apr 2026',
+    stack: [
+      'React',
+      'Vite',
+      'Tailwind',
+      'Recharts',
+      'FastAPI',
+      'SQLAlchemy',
+      'PostgreSQL',
+      'Scikit-learn',
+      'Power BI',
+    ],
+    bullets: [
+      'BI platform for sales, customer, product and KPI analysis with ML revenue forecasting and automatic anomaly detection.',
+      'Built the ETL pipeline and delivered dual reporting: an interactive React dashboard plus an executive Power BI report (.pbix).',
+    ],
+    github: 'https://github.com/Mahnoorjaved-mj/MarketLens',
+    live: 'https://market-lens-sigma-eight.vercel.app',
+    image: 'marketlens.png',
+    imageAlt: 'Screenshot of the MarketLens business and sales intelligence dashboard',
+  },
+  {
+    name: 'StockSense',
+    tagline: 'Stock Analytics & LSTM Forecasting Platform',
+    dates: 'Jun – Sep 2026',
+    stack: ['React', 'FastAPI', 'MongoDB', 'PyTorch', 'APScheduler'],
+    bullets: [
+      'Live price streaming (SSE), portfolio and watchlist tracking with P&L, price alerts with email digests.',
+      '17 PyTorch LSTM models using RSI, MACD and Bollinger features, with confidence bands and Buy/Hold/Sell signals.',
+    ],
+    github: 'https://github.com/Mahnoorjaved-mj/Stock-Market',
+    live: '',
+    image: 'stocksense.png',
+    imageAlt: 'Screenshot of the StockSense stock analytics and forecasting platform',
+  },
+  {
+    name: 'SellThru',
+    tagline: 'AI Sales Forecasting Platform',
+    dates: 'Aug – Nov 2025',
+    stack: ['React', 'FastAPI', 'MongoDB', 'Scikit-learn', 'APScheduler'],
+    bullets: [
+      'Stores upload sales CSVs and get daily Random Forest demand predictions with weekly auto-retraining.',
+      'KPI dashboard, z-score anomaly detection, trend insights, role-based admin access, OTP-verified accounts.',
+    ],
+    github: 'https://github.com/Mahnoorjaved-mj/SellThru',
+    live: 'https://sell-thru.vercel.app',
+    image: 'sellthru.png',
+    imageAlt: 'Screenshot of the SellThru AI sales forecasting dashboard',
+  },
+  {
+    name: 'BudgetWise',
+    tagline: 'Power BI Household Spending Analysis',
+    dates: '', // add dates here when you have them, e.g. 'Sep – Nov 2026'
+    stack: ['Power BI', 'Power Query', 'DAX', 'Data Visualization'],
+    bullets: [
+      'Forensic Power BI analysis of household spending that uncovers hidden patterns, recurring expenses and behavioural trends.',
+      'Highlights potential savings opportunities, built with Power Query transformations and DAX measures.',
+    ],
+    github: 'https://github.com/Mahnoorjaved-mj/Budgetwise-Spending-Analysis',
+    live: '',
+    image: 'budgetwise.png',
+    imageAlt: 'Screenshot of the BudgetWise Power BI household spending dashboard',
+  },
+]
+
+export const certifications = [
+  {
+    title: 'Data Modeling in Power BI',
+    issuer: 'Microsoft (via Coursera)',
+    date: 'Aug 2026',
+    verifyUrl: 'https://coursera.org/verify/00G7164MCMO3',
+  },
+]
+
+export const education = [
+  {
+    degree: 'BS Computer Science',
+    school: 'Muhammad Ali Jinnah University',
+    dates: 'Jan 2023 – Jul 2027',
+    details: ['CGPA 3.24 / 4.00', 'Final-year student'],
+  },
+]
+
+export const awards = [
+  {
+    title: "Chancellor's Award for Academic Excellence",
+    date: 'Spring 2024',
+  },
+]

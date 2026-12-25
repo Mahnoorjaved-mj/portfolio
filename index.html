@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Applies a saved light/dark override before first paint. Keep it on one line: its hash is allow-listed in the CSP (vercel.json) and checked at build time. -->
+    <!-- prettier-ignore -->
+    <script>try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}</script>
+
+    <title>Mahnoor Javed | Data Analyst &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Mahnoor Javed, a final-year BS Computer Science student in Karachi, builds data-driven business solutions: Power BI reporting, ETL pipelines, ML forecasting and full-stack analytics platforms with Python, SQL, React and FastAPI."
+    />
+    <meta name="author" content="Mahnoor Javed" />
+    <meta name="theme-color" content="#f7f9f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1113" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / social previews. __SITE_URL__ is replaced at build time (see scripts/vite-plugin-seo.js). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mahnoor Javed" />
+    <meta property="og:title" content="Mahnoor Javed | Data Analyst &amp; Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Business Intelligence & AI-driven analytics: Power BI, ETL pipelines, ML forecasting and full-stack analytics platforms."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mahnoor Javed, Data Analyst & Full-Stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mahnoor Javed | Data Analyst &amp; Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Business Intelligence & AI-driven analytics: Power BI, ETL pipelines, ML forecasting and full-stack analytics platforms."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <!-- Without JavaScript, show animated content in its final state. -->
+    <noscript>
+      <style>
+        [data-reveal],
+        [data-motion-fade] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        [data-motion-draw] {
+          stroke-dasharray: none !important;
+          stroke-dashoffset: 0 !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

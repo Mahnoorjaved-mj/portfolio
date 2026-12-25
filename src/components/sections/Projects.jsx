@@ -10,7 +10,10 @@ function ProjectRow({ project, index }) {
   const { name, tagline, tags = [], bullets, stack, dates, github, live } = project
   const flip = index % 2 === 1
   return (
-    <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <article
+      id={`project-${name.toLowerCase()}`}
+      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+    >
       {/* Visual on a soft lime backdrop */}
       <Reveal className={flip ? 'lg:order-last' : ''}>
         <div className="group rounded-[2rem] bg-gradient-to-br from-accent-soft via-accent-tint to-white p-4 sm:p-6">

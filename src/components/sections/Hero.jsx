@@ -63,48 +63,68 @@ function MiniChart() {
 }
 
 function Bento() {
-  const lstm = stat('LSTM models')
-  const platforms = stat('Platforms')
-  const cert = stat('Certified')
+  const tiles = [
+    {
+      item: stat('LSTM models'),
+      className: 'bg-accent text-on-accent',
+      valueClass: 'text-3xl',
+      captionClass: '',
+    },
+    { item: stat('Platforms'), className: 'card', valueClass: 'text-3xl', captionClass: 'text-soft' },
+    {
+      item: stat('Certified'),
+      className: 'bg-ink text-white',
+      valueClass: 'text-xl text-accent sm:text-2xl',
+      captionClass: 'text-white/80',
+    },
+  ].filter((tile) => tile.item)
+
   return (
-    <div className="grid grid-cols-2 gap-4">
-      {/* Real project screenshot */}
-      <m.figure className="card col-span-2 p-3" {...rise(0)}>
-        <ProjectVisual project={stockSense} eager sizes="(max-width: 1024px) 92vw, 520px" />
-        <figcaption className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1">
-          <span className="font-bold">{stockSense.name}</span>
-          <span className="chip">{stockSense.tagline}</span>
+    <div className="relative">
+      {/* Real project screenshot, linking to the project */}
+      <m.figure className="card p-3" {...rise(0)}>
+        <ProjectVisual project={stockSense} eager sizes="(max-width: 1024px) 92vw, 540px" />
+        <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-2 pt-3 pb-1">
+          <div>
+            <p className="font-bold">{stockSense.name}</p>
+            <p className="text-sm text-soft">{stockSense.tags?.[0]}</p>
+          </div>
+          <a
+            href={`#project-${stockSense.name.toLowerCase()}`}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-accent-ink no-underline hover:underline"
+          >
+            View project
+            <ArrowRight size={16} aria-hidden="true" className="nudge" />
+            <span className="sr-only">: {stockSense.name}</span>
+          </a>
         </figcaption>
       </m.figure>
 
-      {lstm && (
-        <m.div
-          className="rounded-3xl bg-accent p-5 text-on-accent shadow-[var(--shadow-card)]"
-          {...rise(0.1)}
-        >
-          <p className="text-4xl font-extrabold tracking-tight">{lstm.value}</p>
-          <p className="mt-1 text-sm font-semibold">{lstm.caption}</p>
+      {/* Floating forecast card over the screenshot's sidebar corner (decorative) */}
+      <div className="float-slow absolute top-14 -left-12 hidden w-48 lg:block" aria-hidden="true">
+        <m.div className="card p-4 shadow-[var(--shadow-lift)]" {...rise(0.35)}>
+          <p className="text-xs font-bold tracking-wide text-soft uppercase">Forecast</p>
+          <MiniChart />
         </m.div>
-      )}
+      </div>
 
-      <m.div className="card p-5" {...rise(0.18)}>
-        <p className="text-sm font-bold">Forecasting</p>
-        <MiniChart />
-      </m.div>
-
-      {platforms && (
-        <m.div className="card p-5" {...rise(0.26)}>
-          <p className="text-4xl font-extrabold tracking-tight">{platforms.value}</p>
-          <p className="mt-1 text-sm font-semibold text-soft">{platforms.caption}</p>
-        </m.div>
-      )}
-
-      {cert && (
-        <m.div className="rounded-3xl bg-ink p-5 text-white shadow-[var(--shadow-card)]" {...rise(0.34)}>
-          <p className="text-2xl font-extrabold tracking-tight text-accent sm:text-3xl">{cert.value}</p>
-          <p className="mt-1 text-sm font-semibold text-white/80">{cert.caption}</p>
-        </m.div>
-      )}
+      {/* Stat tiles: real figures from content.js */}
+      <ul role="list" className="mt-4 grid grid-cols-3 gap-3 sm:gap-4" aria-label="Highlights">
+        {tiles.map(({ item, className, valueClass, captionClass }, i) => (
+          <m.li
+            key={item.label}
+            className={`rounded-2xl p-4 shadow-[var(--shadow-card)] sm:p-5 ${className}`}
+            {...rise(0.12 + i * 0.08)}
+          >
+            <p className={`leading-tight font-extrabold tracking-tight whitespace-nowrap ${valueClass}`}>
+              {item.value}
+            </p>
+            <p className={`mt-1 text-xs leading-snug font-semibold sm:text-sm ${captionClass}`}>
+              {item.caption}
+            </p>
+          </m.li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -114,7 +134,7 @@ export default function Hero() {
     <section id="top" tabIndex={-1} className="relative -mt-20 overflow-hidden pt-20">
       <div className="glow-hero pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-x relative grid items-start gap-12 pt-14 pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
+      <div className="container-x relative grid items-center gap-12 pt-14 pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
         {/* The h1 is the LCP element, so the text column is not animated in. */}
         <div>
           <h1 className="text-5xl font-extrabold sm:text-6xl lg:text-7xl lg:leading-[1.02]">
@@ -124,7 +144,15 @@ export default function Hero() {
             <span className="marker">{profile.headline}</span>
           </p>
           <p className="mt-3 font-semibold text-accent-ink">{profile.subheadline}</p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-soft sm:text-lg">{profile.summary}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-soft sm:text-lg">{profile.intro}</p>
+
+          <ul role="list" className="mt-5 flex flex-wrap gap-2" aria-label="Core tools">
+            {profile.heroStack.map((tool) => (
+              <li key={tool} className="chip-plain">
+                {tool}
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="#projects" className="btn btn-lime">

@@ -183,6 +183,13 @@
     box-decoration-break: clone;
   }
 
+  /* Gentle up-and-down drift for floating cards */
+  @media (prefers-reduced-motion: no-preference) {
+    .float-slow {
+      animation: float 6s ease-in-out infinite;
+    }
+  }
+
   /* Arrow inside a link or button nudges on hover */
   @media (prefers-reduced-motion: no-preference) {
     .nudge {
@@ -221,4 +228,14 @@
   background:
     radial-gradient(36rem 22rem at 100% 0%, rgb(160 218 52 / 0.16), transparent 70%),
     radial-gradient(30rem 20rem at 0% 100%, rgb(160 218 52 / 0.1), transparent 70%), var(--color-band);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }

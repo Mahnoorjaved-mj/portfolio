@@ -17,6 +17,9 @@ export const profile = {
   subheadline: 'Business Intelligence & AI-Driven Analytics',
   // Short tool list shown under the headline in the hero.
   heroStack: ['Python', 'SQL', 'Power BI', 'React', 'FastAPI'],
+  // One-line intro for the hero (the full summary is shown in About).
+  intro:
+    'I build data-driven business solutions, from cleaning and modelling raw data to shipping analytics platforms that support real decisions.',
   summary:
     'I build data-driven business solutions, from cleaning and modelling raw data to shipping analytics platforms that support real decisions. I work across Python, SQL, React and FastAPI, with hands-on experience in Power BI reporting, ETL pipelines and ML forecasting (Scikit-learn, PyTorch LSTM).',
   // Put your CV at public/Mahnoor_Javed_CV.pdf (see README).

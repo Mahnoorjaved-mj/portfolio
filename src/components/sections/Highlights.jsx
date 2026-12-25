@@ -35,7 +35,7 @@ function Spark({ values }) {
 /** KPI strip under the hero. Values come from content.js and must be real. */
 export default function Highlights() {
   return (
-    <ul role="list" className="mt-14 grid grid-cols-2 gap-4 lg:mt-16 lg:grid-cols-4" aria-label="Highlights">
+    <ul role="list" className="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-12" aria-label="Highlights">
       {highlights.map((item, i) => (
         <Reveal as="li" key={item.label} delay={0.1 + i * 0.08}>
           <div className="panel flex h-full lift flex-col p-5">

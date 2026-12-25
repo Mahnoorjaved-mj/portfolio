@@ -15,7 +15,7 @@ export default function Contact() {
         {/* Soft blue wash behind the call to action */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_18rem_at_90%_0%,rgb(29_78_216/0.08),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_18rem_at_90%_0%,rgb(37_99_235/0.08),transparent_70%)]"
         />
         <div className="relative flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="min-w-0">

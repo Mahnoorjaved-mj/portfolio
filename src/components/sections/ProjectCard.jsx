@@ -23,13 +23,12 @@ function Visual({ project, sizes }) {
   return <ProjectCover variant={cover} alt={imageAlt} className={zoomOnHover} />
 }
 
-export default function ProjectCard({ project, index, featured = false }) {
+export default function ProjectCard({ project, featured = false }) {
   const { name, tagline, dates, stack, bullets, github, live } = project
-  const number = String(index + 1).padStart(2, '0')
 
   return (
     <article
-      className={`group panel flex h-full flex-col overflow-hidden transition-colors hover:border-accent/60 ${
+      className={`group panel flex h-full lift flex-col overflow-hidden hover:border-accent/40 ${
         featured ? 'lg:grid lg:grid-cols-[1.25fr_1fr]' : ''
       }`}
     >
@@ -49,11 +48,15 @@ export default function ProjectCard({ project, index, featured = false }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-          <span className="label">{featured ? `Featured · ${number}` : `Project · ${number}`}</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          {featured && (
+            <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">
+              Featured project
+            </span>
+          )}
           {dates && (
-            <span className="flex items-center gap-1.5 label">
-              <CalendarDays size={13} aria-hidden="true" />
+            <span className="flex items-center gap-1.5 text-xs font-medium text-muted">
+              <CalendarDays size={14} aria-hidden="true" />
               {dates}
             </span>
           )}

@@ -1,4 +1,5 @@
 import { highlights } from '../../data/content.js'
+import Reveal from '../ui/Reveal.jsx'
 
 // Decorative mini bars per tile (shape only, no data meaning).
 const SPARKS = [
@@ -23,7 +24,7 @@ function Spark({ values }) {
             height={h}
             rx="1.5"
             fill="var(--color-accent)"
-            opacity={0.25 + (i / values.length) * 0.75}
+            opacity={0.2 + (i / values.length) * 0.8}
           />
         )
       })}
@@ -34,18 +35,20 @@ function Spark({ values }) {
 /** KPI strip under the hero. Values come from content.js and must be real. */
 export default function Highlights() {
   return (
-    <ul role="list" className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Highlights">
+    <ul role="list" className="mt-14 grid grid-cols-2 gap-4 lg:mt-16 lg:grid-cols-4" aria-label="Highlights">
       {highlights.map((item, i) => (
-        <li key={item.label} className="panel flex flex-col p-4 sm:p-5">
-          <div className="flex items-start justify-between gap-2">
-            <span className="label">{item.label}</span>
-            <Spark values={SPARKS[i % SPARKS.length]} />
+        <Reveal as="li" key={item.label} delay={0.1 + i * 0.08}>
+          <div className="panel flex h-full lift flex-col p-5">
+            <div className="flex items-start justify-between gap-2">
+              <span className="label">{item.label}</span>
+              <Spark values={SPARKS[i % SPARKS.length]} />
+            </div>
+            <p className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              {item.value}
+            </p>
+            <p className="mt-1 text-sm text-muted">{item.caption}</p>
           </div>
-          <p className="mt-3 font-display text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
-            {item.value}
-          </p>
-          <p className="mt-1 text-sm text-muted">{item.caption}</p>
-        </li>
+        </Reveal>
       ))}
     </ul>
   )

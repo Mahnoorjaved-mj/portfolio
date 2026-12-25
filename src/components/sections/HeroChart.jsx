@@ -54,10 +54,18 @@ const fade = (delay) => ({
 
 export default function HeroChart() {
   return (
-    <div className="relative flex h-full flex-col justify-center" aria-hidden="true">
+    <m.div
+      data-motion-fade=""
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="panel p-5 sm:p-6"
+      style={{ boxShadow: 'var(--shadow-lift)' }}
+      aria-hidden="true"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="label">forecast.view</span>
-        <div className="flex items-center gap-4 font-mono text-[0.6875rem] text-muted">
+        <span className="label">Forecast</span>
+        <div className="flex items-center gap-4 text-xs text-muted">
           <span className="flex items-center gap-1.5">
             <span className="h-0.5 w-4 rounded bg-accent" /> actual
           </span>
@@ -148,6 +156,6 @@ export default function HeroChart() {
         </m.g>
         <circle cx="300" cy="136" r="5" fill="var(--color-accent)" />
       </svg>
-    </div>
+    </m.div>
   )
 }

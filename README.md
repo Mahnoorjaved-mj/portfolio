@@ -26,7 +26,7 @@ A fast, accessible single-page site built with **React 19, Vite and Tailwind CSS
 ## Features
 
 - **Single page with smooth-scroll navigation** and an active-section indicator. On mobile the menu uses the native `popover` element (Esc and click-outside close it).
-- **Clean, professional white design** with one blue accent, card-based sections and subtle motion (fade-up on scroll, gentle hover lift, an animated hero chart). All motion is disabled for visitors who prefer reduced motion.
+- **Clean, professional white design** in white, ink and one indigo accent. The hero has a tilted stack of project screens in browser frames, project cards stack as you scroll, and motion stays subtle (screens rise in, fade-up on scroll, gentle hover lifts). All motion is disabled for visitors who prefer reduced motion.
 - **All content in one file** (`src/data/content.js`), so text can be edited without touching components.
 - **Prerendered HTML.** Content and the main heading arrive in the first response, which helps both SEO and Largest Contentful Paint.
 - **Optimised images.** Screenshots are converted at build time to AVIF, WebP and JPEG at three widths and served with `<picture>`, `srcset` and `sizes`.
@@ -36,15 +36,15 @@ A fast, accessible single-page site built with **React 19, Vite and Tailwind CSS
 
 ## Tech stack
 
-| Area      | Tools                                                                     |
-| --------- | ------------------------------------------------------------------------- |
-| Framework | React 19, Vite 8                                                          |
-| Styling   | Tailwind CSS v4 (CSS-first config), Inter and Space Grotesk (self-hosted) |
-| Motion    | Framer Motion (lazy-loaded; respects reduced motion)                      |
-| Icons     | lucide-react                                                              |
-| Images    | vite-imagetools (sharp)                                                   |
-| Quality   | ESLint, Prettier (with Tailwind class sorting), GitHub Actions CI         |
-| Hosting   | Vercel                                                                    |
+| Area      | Tools                                                              |
+| --------- | ------------------------------------------------------------------ |
+| Framework | React 19, Vite 8                                                   |
+| Styling   | Tailwind CSS v4 (CSS-first config), Sora and Manrope (self-hosted) |
+| Motion    | Framer Motion (lazy-loaded; respects reduced motion)               |
+| Icons     | lucide-react                                                       |
+| Images    | vite-imagetools (sharp)                                            |
+| Quality   | ESLint, Prettier (with Tailwind class sorting), GitHub Actions CI  |
+| Hosting   | Vercel                                                             |
 
 ## Getting started
 
@@ -96,8 +96,8 @@ npm run preview
 │   ├── assets/projects/       # Project screenshots (optimised at build time)
 │   ├── components/
 │   │   ├── layout/            # Header, Footer
-│   │   ├── sections/          # Hero, Highlights, About, Skills, Projects, Credentials, Contact
-│   │   └── ui/                # Section, Reveal, ExternalLink, ProjectImage, ProjectCover, BrandIcons
+│   │   ├── sections/          # Hero (with credentials strip), About, Skills, Projects, Credentials, Contact
+│   │   └── ui/                # Section, Reveal, BrowserFrame, ProjectVisual, ProjectImage, ProjectCover, ExternalLink, BrandIcons
 │   ├── data/content.js        # ★ All site text, links and projects
 │   ├── hooks/                 # useActiveSection (current nav section)
 │   ├── lib/                   # Image loader, motion features
@@ -117,8 +117,8 @@ Everything visible on the site lives in **`src/data/content.js`**:
 | Export           | Controls                                                             |
 | ---------------- | -------------------------------------------------------------------- |
 | `site`           | Live site URL used for SEO tags and the sitemap                      |
-| `highlights`     | KPI tiles under the hero (use only real numbers)                     |
-| `profile`        | Name, headline, summary, hero tools, CV file path                    |
+| `highlights`     | Stats row in the hero (use only real numbers)                        |
+| `profile`        | Name, headline, summary, hero callout card, CV file path             |
 | `contact`        | Email, LinkedIn, GitHub, contact intro text                          |
 | `nav`            | Navigation links (each `id` must match a section id)                 |
 | `about`          | About heading, paragraphs and the facts list                         |

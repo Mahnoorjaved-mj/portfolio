@@ -1,56 +1,48 @@
-import { BarChart3, BookOpen, BrainCircuit, Code2, Database } from 'lucide-react'
 import { skills } from '../../data/content.js'
 import Reveal from '../ui/Reveal.jsx'
 import Section from '../ui/Section.jsx'
 
-const ICONS = { chart: BarChart3, brain: BrainCircuit, code: Code2, database: Database }
-
 export default function Skills() {
   const { coursework } = skills
   return (
-    <Section id="skills" eyebrow="Skills" title="Tools I use to go from data to decisions">
-      <div className="grid gap-5 sm:grid-cols-2">
-        {skills.groups.map((group, i) => {
-          const Icon = ICONS[group.icon] ?? Code2
-          return (
-            <Reveal key={group.title} delay={i * 0.06}>
-              <div className="panel h-full lift p-6">
-                <h3 className="flex items-center gap-3 text-lg font-semibold">
-                  <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  {group.title}
-                </h3>
-                <ul role="list" className="mt-5 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li key={item} className="tag">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+    <Section
+      id="skills"
+      title="Tools I use to go from data to decisions"
+      intro="From cleaning and modelling raw data to the dashboards and apps people use to act on it."
+    >
+      <div className="tiles">
+        {skills.groups.map((group, i) => (
+          <Reveal key={group.title} delay={i * 0.06}>
+            <div className="tile" style={{ '--c': group.color }}>
+              <div className="tile-top">
+                <span className="dot" aria-hidden="true" />
+                <span className="n">{group.items.length} tools</span>
               </div>
-            </Reveal>
-          )
-        })}
+              <h3>{group.title}</h3>
+              <ul role="list" className="mt-1 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item} className="tool">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
       </div>
 
-      <Reveal className="mt-5 rounded-2xl border border-dashed border-line p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="flex items-center gap-2 text-base font-semibold">
-              <BookOpen size={18} aria-hidden="true" className="text-muted" />
-              {coursework.title}
-            </h3>
-            <p className="mt-1 text-sm text-muted">{coursework.note}</p>
-          </div>
-          <ul role="list" className="flex flex-wrap gap-2" aria-label={coursework.title}>
-            {coursework.items.map((item) => (
-              <li key={item} className="tag bg-transparent text-muted">
-                {item}
-              </li>
-            ))}
-          </ul>
+      <Reveal className="mt-3.5 flex flex-col gap-4 rounded-[18px] border border-dashed border-line p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 className="font-display text-lg font-bold tracking-tight">{coursework.title}</h3>
+          <p className="mt-1 text-[15px] text-soft">{coursework.note}</p>
         </div>
+        <ul role="list" className="flex flex-wrap gap-2" aria-label={coursework.title}>
+          {coursework.items.map((item) => (
+            <li key={item} className="chip">
+              {item}
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </Section>
   )

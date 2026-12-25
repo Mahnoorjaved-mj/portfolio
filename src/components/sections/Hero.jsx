@@ -1,81 +1,146 @@
+import { m } from 'framer-motion'
 import { ArrowRight, Download, Mail, MapPin } from 'lucide-react'
-import { contact, profile } from '../../data/content.js'
+import {
+  awards,
+  certifications,
+  contact,
+  education,
+  highlights,
+  profile,
+  projects,
+} from '../../data/content.js'
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx'
 import ExternalLink from '../ui/ExternalLink.jsx'
-import HeroChart from './HeroChart.jsx'
-import Highlights from './Highlights.jsx'
+import ProjectVisual from '../ui/ProjectVisual.jsx'
 
-const iconLinkClass =
-  'inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-accent'
+// Screens in the 3D stack: back, middle, front.
+const STACK = ['StockSense', 'MarketLens', 'SellThru']
+  .map((name) => projects.find((p) => p.name === name))
+  .filter(Boolean)
+
+// Frames rise into place one after another (same markup on server and client;
+// reduced-motion users get the final state from the data-motion-fade rule).
+const rise = (delay) => ({
+  'data-motion-fade': '',
+  initial: { opacity: 0, y: 40 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, delay, ease: [0.2, 0.8, 0.2, 1] },
+})
+
+function Stage() {
+  const { heroCallout } = profile
+  return (
+    <div className="stage" aria-hidden="true">
+      <div className="rig">
+        {/* Outer element holds the CSS 3D position; the inner one animates, so the two transforms never clash. */}
+        {STACK.map((project, i) => (
+          <div key={project.name} className={`layer w${i + 1}`}>
+            <m.div {...rise(i * 0.08)}>
+              <ProjectVisual project={project} eager sizes="(max-width: 900px) 90vw, 520px" />
+            </m.div>
+          </div>
+        ))}
+        <div className="callout">
+          <m.div {...rise(0.3)}>
+            <b>{heroCallout.title}</b>
+            {heroCallout.text}
+          </m.div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Hero() {
   return (
-    <section id="top" tabIndex={-1} className="relative overflow-hidden">
-      <div className="bg-hero pointer-events-none absolute inset-0" aria-hidden="true" />
-
-      <div className="relative mx-auto max-w-6xl px-5 pt-8 pb-16 sm:px-8 sm:pt-12 lg:pt-14 lg:pb-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+    <>
+      <section id="top" tabIndex={-1} className="hero">
+        <div className="wrap">
           {/* The h1 is the LCP element, so the text column is not animated in. */}
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted shadow-sm">
-              <MapPin size={14} aria-hidden="true" className="text-accent" />
+            <span className="pill-tag">
+              <MapPin size={15} aria-hidden="true" />
               {profile.location}
-            </p>
+            </span>
+            <h1 className="h">{profile.name}</h1>
+            <p className="role">{profile.headline}</p>
+            <p className="lede">{profile.summary}</p>
 
-            <h1 className="mt-6 text-5xl font-bold tracking-tight text-ink sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]">
-              {profile.name}
-            </h1>
-            <p className="mt-5 font-display text-xl font-semibold text-accent sm:text-2xl">
-              {profile.headline}
-            </p>
-            <p className="mt-2 text-base text-muted sm:text-lg">{profile.subheadline}</p>
-
-            <ul role="list" className="mt-6 flex flex-wrap gap-2" aria-label="Core tools">
-              {profile.heroStack.map((tool) => (
-                <li key={tool} className="tag bg-white">
-                  {tool}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="#projects" className="btn-primary">
-                View Projects
-                <ArrowRight size={16} aria-hidden="true" className="nudge" />
+            <div className="row">
+              <a href="#projects" className="btn go">
+                View projects
+                <ArrowRight size={17} aria-hidden="true" className="nudge" />
               </a>
-              <a href={profile.cvUrl} download={profile.cvFileName} className="btn-secondary">
-                <Download size={16} aria-hidden="true" />
+              <a href={profile.cvUrl} download={profile.cvFileName} className="btn line">
+                <Download size={17} aria-hidden="true" />
                 Download CV
               </a>
             </div>
 
-            <ul role="list" className="mt-7 -ml-2.5 flex items-center gap-1" aria-label="Profiles">
+            <ul role="list" className="social" aria-label="Profiles">
               <li>
-                <ExternalLink href={contact.github} className={iconLinkClass}>
-                  <GithubIcon size={20} />
-                  <span className="sr-only">GitHub</span>
+                <ExternalLink href={contact.github}>
+                  <GithubIcon size={18} />
+                  GitHub
                 </ExternalLink>
               </li>
               <li>
-                <ExternalLink href={contact.linkedin} className={iconLinkClass}>
-                  <LinkedinIcon size={20} />
-                  <span className="sr-only">LinkedIn</span>
+                <ExternalLink href={contact.linkedin}>
+                  <LinkedinIcon size={18} />
+                  LinkedIn
                 </ExternalLink>
               </li>
               <li>
-                <a href={`mailto:${contact.email}`} className={iconLinkClass}>
-                  <Mail size={20} aria-hidden="true" />
-                  <span className="sr-only">Email</span>
+                <a href={`mailto:${contact.email}`}>
+                  <Mail size={18} aria-hidden="true" />
+                  Email
                 </a>
               </li>
             </ul>
+
+            <dl className="stats">
+              {highlights.map((item) => (
+                <div key={item.label}>
+                  <dt className="sr-only">{item.label}</dt>
+                  <dd>
+                    <b>{item.value}</b>
+                    <span>{item.caption}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <HeroChart />
+          <Stage />
         </div>
+      </section>
 
-        <Highlights />
+      {/* Credentials strip */}
+      <div className="strip">
+        <div className="wrap">
+          <p>Credentials</p>
+          <ul role="list">
+            {education.map((e) => (
+              <li key={e.school}>
+                {e.school}
+                <small>{e.degree}</small>
+              </li>
+            ))}
+            {certifications.map((c) => (
+              <li key={c.title}>
+                Microsoft
+                <small>{c.title}</small>
+              </li>
+            ))}
+            {awards.map((a) => (
+              <li key={a.title}>
+                Chancellor's Award
+                <small>{a.date}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </section>
+    </>
   )
 }

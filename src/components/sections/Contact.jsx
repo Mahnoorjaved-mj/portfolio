@@ -1,52 +1,74 @@
-import { ArrowRight, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { contact } from '../../data/content.js'
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons.jsx'
 import ExternalLink from '../ui/ExternalLink.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import Section from '../ui/Section.jsx'
 
-const iconLinkClass =
-  'inline-flex size-11 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-sm transition-colors hover:border-accent hover:text-accent'
+/** The email in large type with a "Copy email" button (falls back to selecting the text). */
+function MailBox({ email }) {
+  const mailRef = useRef(null)
+  const timer = useRef(null)
+  const [label, setLabel] = useState('Copy email')
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const select = () => {
+    const range = document.createRange()
+    range.selectNodeContents(mailRef.current)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    setLabel('Selected, press Ctrl+C')
+  }
+
+  const copy = () => {
+    if (!navigator.clipboard) return select()
+    navigator.clipboard.writeText(email).then(() => {
+      setLabel('Copied')
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setLabel('Copy email'), 1600)
+    }, select)
+  }
+
+  return (
+    <div className="mailbox">
+      <code ref={mailRef}>{email}</code>
+      <button type="button" className="copy" onClick={copy}>
+        <span aria-live="polite">{label}</span>
+      </button>
+    </div>
+  )
+}
 
 export default function Contact() {
   return (
-    <Section id="contact" eyebrow="Contact" title="Get in touch" intro={contact.intro}>
-      <Reveal className="panel overflow-hidden">
-        {/* Soft blue wash behind the call to action */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_18rem_at_90%_0%,rgb(37_99_235/0.08),transparent_70%)]"
-        />
-        <div className="relative flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-          <div className="min-w-0">
-            <p className="label">Email</p>
-            <p className="mt-2 font-display text-xl font-semibold break-all text-ink sm:text-3xl">
-              {contact.email}
-            </p>
+    <section id="contact" tabIndex={-1} className="sec">
+      <div className="wrap">
+        <Reveal className="cta">
+          <div>
+            <h2 className="h">Get in touch</h2>
+            <p>{contact.intro}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={`mailto:${contact.email}`} className="btn-primary">
-              <Mail size={16} aria-hidden="true" />
-              Send an email
-              <ArrowRight size={16} aria-hidden="true" className="nudge" />
-            </a>
-            <ul role="list" className="flex gap-2" aria-label="Profiles">
-              <li>
-                <ExternalLink href={contact.linkedin} className={iconLinkClass}>
-                  <LinkedinIcon size={20} />
-                  <span className="sr-only">LinkedIn</span>
-                </ExternalLink>
-              </li>
-              <li>
-                <ExternalLink href={contact.github} className={iconLinkClass}>
-                  <GithubIcon size={20} />
-                  <span className="sr-only">GitHub</span>
-                </ExternalLink>
-              </li>
-            </ul>
+          <div>
+            <MailBox email={contact.email} />
+            <div className="links">
+              <a href={`mailto:${contact.email}`}>
+                <Mail size={18} aria-hidden="true" />
+                Send an email
+              </a>
+              <ExternalLink href={contact.linkedin}>
+                <LinkedinIcon size={18} />
+                LinkedIn
+              </ExternalLink>
+              <ExternalLink href={contact.github}>
+                <GithubIcon size={18} />
+                GitHub
+              </ExternalLink>
+            </div>
           </div>
-        </div>
-      </Reveal>
-    </Section>
+        </Reveal>
+      </div>
+    </section>
   )
 }

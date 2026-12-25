@@ -5,8 +5,8 @@ import { getProjectImage } from '../../lib/projectImages.js'
 const DEFAULT_SIZES =
   '(min-width: 72rem) 365px, (min-width: 64rem) calc(33vw - 32px), (min-width: 48rem) calc(50vw - 40px), (min-width: 40rem) calc(100vw - 64px), calc(100vw - 40px)'
 
-/** Responsive, lazy-loaded screenshot (AVIF/WebP with JPEG fallback). Below the fold, so no fetchpriority. */
-export default function ProjectImage({ fileName, alt, className, sizes = DEFAULT_SIZES }) {
+/** Responsive screenshot (AVIF/WebP with JPEG fallback). Lazy unless `eager`; never fetchpriority, the LCP is the hero heading. */
+export default function ProjectImage({ fileName, alt, className, sizes = DEFAULT_SIZES, eager = false }) {
   const picture = getProjectImage(fileName)
   if (!picture) return null
 
@@ -21,8 +21,8 @@ export default function ProjectImage({ fileName, alt, className, sizes = DEFAULT
         alt={alt}
         width={img.w}
         height={img.h}
-        loading="lazy"
-        decoding="async"
+        loading={eager ? undefined : 'lazy'}
+        decoding={eager ? undefined : 'async'}
         className={className}
       />
     </picture>

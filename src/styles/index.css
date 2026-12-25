@@ -35,24 +35,25 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: light-dark(#f7f9f9, #0a1113);
-  --color-surface: light-dark(#ffffff, #101a1d);
-  --color-surface-2: light-dark(#eef3f3, #152226);
-  --color-line: light-dark(#d9e3e4, #213238);
-  --color-ink: light-dark(#0e1a1c, #e5eeef);
-  --color-muted: light-dark(#4a5b5f, #9fb2b6);
-  --color-accent: light-dark(#0f766e, #2dd4bf);
-  --color-accent-strong: light-dark(#115e59, #5eead4);
-  --color-on-accent: light-dark(#ffffff, #04211f);
-  --color-accent-soft: light-dark(#e3f6f3, #10302d);
-  --color-chart-2: light-dark(#94a3b8, #4b5f66);
+  /* Rose & plum palette (light, dark). Text pairs meet WCAG AA on bg/surface. */
+  --color-bg: light-dark(#fbf8f9, #0f0a10);
+  --color-surface: light-dark(#ffffff, #171019);
+  --color-surface-2: light-dark(#f6eff2, #1f1622);
+  --color-line: light-dark(#eadde3, #2e2231);
+  --color-ink: light-dark(#1f1320, #f3eaf0);
+  --color-muted: light-dark(#5f4b5a, #b3a2b0);
+  --color-accent: light-dark(#be185d, #fb7185);
+  --color-accent-strong: light-dark(#9d174d, #fda4af);
+  --color-on-accent: light-dark(#ffffff, #2a0a14);
+  --color-accent-soft: light-dark(#fce7f0, #2d1420);
+  --color-chart-2: light-dark(#d9c7d1, #4a3a48);
 }
 
 /* Stronger borders for users who ask for more contrast. */
 @media (prefers-contrast: more) {
   :root {
-    --color-line: light-dark(#7d8f93, #6b8389);
-    --color-muted: light-dark(#334246, #c1d0d3);
+    --color-line: light-dark(#a8909d, #7a6377);
+    --color-muted: light-dark(#3f2f3b, #d3c5cf);
   }
 }
 
@@ -154,12 +155,32 @@
   @apply font-mono text-xs font-medium tracking-wider text-accent uppercase;
 }
 
-/* Subtle dot grid used behind the hero. */
-.bg-grid {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--color-muted) 28%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+/* Dashboard tile: the basic building block of every section. */
+@utility panel {
+  @apply relative rounded-2xl border border-line bg-surface;
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-ink) 5%, transparent),
+    0 1px 2px color-mix(in oklab, #000 6%, transparent);
+}
+
+/* Small monospace label used in panel headers and KPI tiles. */
+@utility label {
+  @apply font-mono text-[0.6875rem] font-medium tracking-[0.08em] text-muted uppercase;
+}
+
+/* Page background: faint dashboard grid that fades out, plus a soft rose glow at the top. */
+.bg-dashboard {
+  background-image:
+    radial-gradient(
+      60rem 30rem at 75% -10%,
+      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    48px 48px,
+    48px 48px;
+  mask-image: linear-gradient(to bottom, #000 0, #000 35rem, transparent 60rem);
 }

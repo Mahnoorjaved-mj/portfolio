@@ -1,30 +1,67 @@
 import { CalendarDays, ExternalLink as ExternalLinkIcon } from 'lucide-react'
+import { getProjectImage } from '../../lib/projectImages.js'
 import { GithubIcon } from '../ui/BrandIcons.jsx'
 import ExternalLink from '../ui/ExternalLink.jsx'
+import ProjectCover from '../ui/ProjectCover.jsx'
 import ProjectImage from '../ui/ProjectImage.jsx'
 
-export default function ProjectCard({ project }) {
-  const { name, tagline, dates, stack, bullets, github, live, image, imageAlt } = project
+const zoomOnHover =
+  'motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]'
+
+function Visual({ project, sizes }) {
+  const { image, cover, imageAlt } = project
+  if (image && getProjectImage(image)) {
+    return (
+      <ProjectImage
+        fileName={image}
+        alt={imageAlt}
+        sizes={sizes}
+        className={`size-full object-cover object-top ${zoomOnHover}`}
+      />
+    )
+  }
+  return <ProjectCover variant={cover} alt={imageAlt} className={zoomOnHover} />
+}
+
+export default function ProjectCard({ project, index, featured = false }) {
+  const { name, tagline, dates, stack, bullets, github, live } = project
+  const number = String(index + 1).padStart(2, '0')
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden card transition-shadow hover:shadow-[0_20px_50px_-30px] hover:shadow-accent/50">
-      <div className="aspect-[16/10] overflow-hidden border-b border-line bg-surface-2">
-        <ProjectImage
-          fileName={image}
-          alt={imageAlt}
-          className="size-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
+    <article
+      className={`group panel flex h-full flex-col overflow-hidden transition-colors hover:border-accent/60 ${
+        featured ? 'lg:grid lg:grid-cols-[1.25fr_1fr]' : ''
+      }`}
+    >
+      <div
+        className={`aspect-[16/10] overflow-hidden border-b border-line bg-surface-2 ${
+          featured ? 'lg:aspect-auto lg:h-full lg:border-r lg:border-b-0' : ''
+        }`}
+      >
+        <Visual
+          project={project}
+          sizes={
+            featured
+              ? '(min-width: 72rem) 600px, (min-width: 64rem) 55vw, (min-width: 40rem) calc(100vw - 64px), calc(100vw - 40px)'
+              : undefined
+          }
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl font-semibold tracking-tight">{name}</h3>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span className="label">{featured ? `Featured · ${number}` : `Project · ${number}`}</span>
           {dates && (
-            <p className="flex items-center gap-1.5 pt-1 font-mono text-xs text-muted">
-              <CalendarDays size={14} aria-hidden="true" />
+            <span className="flex items-center gap-1.5 label">
+              <CalendarDays size={13} aria-hidden="true" />
               {dates}
-            </p>
+            </span>
           )}
         </div>
+
+        <h3 className={`mt-3 font-semibold tracking-tight ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
+          {name}
+        </h3>
         <p className="mt-1 text-sm font-medium text-accent">{tagline}</p>
 
         <ul role="list" className="mt-4 space-y-2.5 text-[0.95rem] leading-relaxed text-muted">

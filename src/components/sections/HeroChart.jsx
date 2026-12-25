@@ -54,16 +54,9 @@ const fade = (delay) => ({
 
 export default function HeroChart() {
   return (
-    <div
-      className="relative overflow-hidden card p-4 shadow-[0_24px_60px_-32px] shadow-accent/50 sm:p-6"
-      aria-hidden="true"
-    >
+    <div className="relative flex h-full flex-col justify-center" aria-hidden="true">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="size-2.5 rounded-full bg-line" />
-        </div>
+        <span className="label">forecast.view</span>
         <div className="flex items-center gap-4 font-mono text-[0.6875rem] text-muted">
           <span className="flex items-center gap-1.5">
             <span className="h-0.5 w-4 rounded bg-accent" /> actual

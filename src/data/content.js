@@ -3,6 +3,12 @@
 // projects; no component changes are needed. Keep every fact accurate.
 // ---------------------------------------------------------------------------
 
+// Public URL of the live site (no trailing slash). Used for SEO tags, canonical link
+// and sitemap. Change it if you move to a custom domain.
+export const site = {
+  url: 'https://mahnoorjaved.vercel.app',
+}
+
 export const profile = {
   name: 'Mahnoor Javed',
   initials: 'MJ',
@@ -24,6 +30,14 @@ export const contact = {
   github: 'https://github.com/Mahnoorjaved-mj',
   intro: 'Email is the best way to reach me. You can also find me on LinkedIn, or browse my code on GitHub.',
 }
+
+// KPI tiles under the hero. Use only real, verifiable numbers.
+export const highlights = [
+  { value: '3', label: 'Platforms', caption: 'Full-stack analytics platforms built' },
+  { value: '17', label: 'LSTM models', caption: 'PyTorch models trained for StockSense' },
+  { value: '3.24', label: 'CGPA', caption: 'Out of 4.00, BS Computer Science' },
+  { value: 'Power BI', label: 'Certified', caption: 'Data Modeling, Microsoft via Coursera' },
+]
 
 // Navigation links. `id` must match a section id below.
 export const nav = [
@@ -97,8 +111,10 @@ export const skills = {
 }
 
 // Projects. Leave `live` empty ('') to hide the Live button.
-// `image` is a file name in src/assets/projects/ (png, jpg, jpeg or webp). Use a 16:10
-// screenshot, ideally 1600x1000; the build creates optimised AVIF/WebP versions automatically.
+// Visual: `image` is a screenshot file name in src/assets/projects/ (png, jpg, jpeg or webp;
+// 16:10, ideally 1600x1000; optimised automatically at build time). Without an image, the card
+// shows a designed illustration chosen by `cover` (marketlens, sellthru or budgetwise).
+// `featured: true` shows the project as the wide card at the top.
 export const projects = [
   {
     name: 'MarketLens',
@@ -121,8 +137,11 @@ export const projects = [
     ],
     github: 'https://github.com/Mahnoorjaved-mj/MarketLens',
     live: 'https://market-lens-sigma-eight.vercel.app',
-    image: 'marketlens.png',
-    imageAlt: 'Screenshot of the MarketLens business and sales intelligence dashboard',
+    featured: true,
+    image: '',
+    cover: 'marketlens',
+    imageAlt:
+      'Illustration of a business intelligence dashboard with KPI tiles, a forecast line and bar charts',
   },
   {
     name: 'StockSense',
@@ -136,7 +155,8 @@ export const projects = [
     github: 'https://github.com/Mahnoorjaved-mj/Stock-Market',
     live: '',
     image: 'stocksense.png',
-    imageAlt: 'Screenshot of the StockSense stock analytics and forecasting platform',
+    imageAlt:
+      'StockSense dashboard showing market sentiment, volatility and a grid of tracked stocks with live prices',
   },
   {
     name: 'SellThru',
@@ -149,8 +169,9 @@ export const projects = [
     ],
     github: 'https://github.com/Mahnoorjaved-mj/SellThru',
     live: 'https://sell-thru.vercel.app',
-    image: 'sellthru.png',
-    imageAlt: 'Screenshot of the SellThru AI sales forecasting dashboard',
+    image: '',
+    cover: 'sellthru',
+    imageAlt: 'Illustration of a demand forecast: actual sales bars, forecast bars and flagged anomalies',
   },
   {
     name: 'BudgetWise',
@@ -163,8 +184,10 @@ export const projects = [
     ],
     github: 'https://github.com/Mahnoorjaved-mj/Budgetwise-Spending-Analysis',
     live: '',
-    image: 'budgetwise.png',
-    imageAlt: 'Screenshot of the BudgetWise Power BI household spending dashboard',
+    image: '',
+    cover: 'budgetwise',
+    imageAlt:
+      'Illustration of a Power BI report with a spending donut chart, category bars and a heat-map matrix',
   },
 ]
 

@@ -15,9 +15,8 @@ const globalHeaders = Object.fromEntries(
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  // An explicit VITE_SITE_URL wins; on Vercel, fall back to the production domain it provides at build time.
-  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  const siteUrl = (env.VITE_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : '')).replace(/\/+$/, '')
+  // VITE_SITE_URL (optional override) wins, then `site.url` from content.js.
+  const siteUrl = (env.VITE_SITE_URL || content.site.url || '').replace(/\/+$/, '')
 
   return {
     plugins: [react(), tailwindcss(), imagetools(), seoPlugin({ siteUrl, content })],

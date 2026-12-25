@@ -116,6 +116,8 @@ Everything visible on the site lives in **`src/data/content.js`**:
 
 | Export           | Controls                                                             |
 | ---------------- | -------------------------------------------------------------------- |
+| `site`           | Live site URL used for SEO tags and the sitemap                      |
+| `highlights`     | KPI tiles under the hero (use only real numbers)                     |
 | `profile`        | Name, headline, summary, hero tools, CV file path                    |
 | `contact`        | Email, LinkedIn, GitHub, contact intro text                          |
 | `nav`            | Navigation links (each `id` must match a section id)                 |
@@ -143,19 +145,19 @@ Tips:
 
 ## Adding project screenshots
 
-The project cards currently show clearly labelled **placeholder** images. Replace them with real screenshots:
+Each project card shows either a **real screenshot** or, when no screenshot exists yet, a **designed illustration** drawn in code in the site's colours. Illustrations contain no real data.
 
-| Project    | File to replace                      |
-| ---------- | ------------------------------------ |
-| MarketLens | `src/assets/projects/marketlens.png` |
-| StockSense | `src/assets/projects/stocksense.png` |
-| SellThru   | `src/assets/projects/sellthru.png`   |
-| BudgetWise | `src/assets/projects/budgetwise.png` |
+| Project    | Currently shows                                 | To use a real screenshot                                                |
+| ---------- | ----------------------------------------------- | ----------------------------------------------------------------------- |
+| MarketLens | Illustration (`cover: 'marketlens'`)            | Add `src/assets/projects/marketlens.png`, set `image: 'marketlens.png'` |
+| StockSense | Screenshot `src/assets/projects/stocksense.png` | Already a real screenshot (from the StockSense repo)                    |
+| SellThru   | Illustration (`cover: 'sellthru'`)              | Add `src/assets/projects/sellthru.png`, set `image: 'sellthru.png'`     |
+| BudgetWise | Illustration (`cover: 'budgetwise'`)            | Add `src/assets/projects/budgetwise.png`, set `image: 'budgetwise.png'` |
 
 - Use a **16:10** image, ideally **1600 × 1000 px**. The card crops from the top, so put the important part at the top.
 - PNG, JPG or WebP all work. Don't compress it yourself: the build creates optimised AVIF/WebP/JPEG versions automatically.
-- If you change the file name or extension (for example `marketlens.jpg`), update that project's `image` field in `content.js`.
 - Update `imageAlt` so it describes what the screenshot shows.
+- `featured: true` makes a project the wide card at the top of the section (currently MarketLens).
 
 ## Deploying to Vercel
 
@@ -183,11 +185,11 @@ The project cards currently show clearly labelled **placeholder** images. Replac
 ### Custom domain (optional)
 
 1. **Project → Settings → Domains → Add**, enter your domain, and follow the DNS instructions shown.
-2. Then **Project → Settings → Environment Variables**, add `VITE_SITE_URL` = `https://your-domain.com` (no trailing slash), and **redeploy**. This makes the Open Graph tags, canonical URL and sitemap use your domain. Without it they use Vercel's production domain automatically.
+2. Update `site.url` in `src/data/content.js` to `https://your-domain.com` (no trailing slash), then commit and push. This makes the Open Graph tags, canonical URL and sitemap use your domain. (Alternatively, set a `VITE_SITE_URL` environment variable in Vercel, which overrides it.)
 
 ## SEO and social previews
 
-- The SEO tags are generated at build time from `index.html` and `src/data/content.js`. On Vercel the site URL is detected automatically (see `.env.example` to override it).
+- The SEO tags are generated at build time from `index.html` and `src/data/content.js`. The site URL comes from `site.url` in `content.js` (currently `https://mahnoorjaved.vercel.app`).
 - After the first deploy:
   1. Check the link preview with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and paste your URL.
   2. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://<your-domain>/sitemap.xml`.

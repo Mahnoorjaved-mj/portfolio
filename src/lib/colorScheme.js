@@ -4,7 +4,7 @@
 export const STORAGE_KEY = 'color-scheme'
 
 // Browser UI colours (address bar etc.); match --color-bg in src/styles/index.css.
-const THEME_COLOR = { light: '#f7f9f9', dark: '#0a1113' }
+const THEME_COLOR = { light: '#fbf8f9', dark: '#0f0a10' }
 
 const schemeMeta = () => document.querySelector('meta[name="color-scheme"]')
 

@@ -26,7 +26,7 @@ A fast, accessible single-page site built with **React 19, Vite and Tailwind CSS
 ## Features
 
 - **Single page with smooth-scroll navigation** and an active-section indicator. On mobile the menu uses the native `popover` element (Esc and click-outside close it).
-- **Light and dark mode.** Follows the operating system by default. The toggle stores an override with no flash of the wrong theme on load.
+- **Clean, professional white design** with one blue accent, card-based sections and subtle motion (fade-up on scroll, gentle hover lift, an animated hero chart). All motion is disabled for visitors who prefer reduced motion.
 - **All content in one file** (`src/data/content.js`), so text can be edited without touching components.
 - **Prerendered HTML.** Content and the main heading arrive in the first response, which helps both SEO and Largest Contentful Paint.
 - **Optimised images.** Screenshots are converted at build time to AVIF, WebP and JPEG at three widths and served with `<picture>`, `srcset` and `sizes`.
@@ -95,17 +95,17 @@ npm run preview
 ├── src/
 │   ├── assets/projects/       # Project screenshots (optimised at build time)
 │   ├── components/
-│   │   ├── layout/            # Header, Footer, ThemeToggle
-│   │   ├── sections/          # Hero, About, Skills, Projects, Credentials, Contact
-│   │   └── ui/                # Section, Reveal, ExternalLink, ProjectImage, BrandIcons
+│   │   ├── layout/            # Header, Footer
+│   │   ├── sections/          # Hero, Highlights, About, Skills, Projects, Credentials, Contact
+│   │   └── ui/                # Section, Reveal, ExternalLink, ProjectImage, ProjectCover, BrandIcons
 │   ├── data/content.js        # ★ All site text, links and projects
-│   ├── hooks/                 # useColorScheme, useActiveSection
-│   ├── lib/                   # Colour-scheme logic, image loader, motion features
-│   ├── styles/index.css       # Tailwind setup, design tokens (light/dark), base styles
+│   ├── hooks/                 # useActiveSection (current nav section)
+│   ├── lib/                   # Image loader, motion features
+│   ├── styles/index.css       # Tailwind setup, colour tokens, base styles and utilities
 │   ├── App.jsx
 │   ├── main.jsx               # Browser entry (hydrates the prerendered HTML)
 │   └── entry-server.jsx       # Build-time render entry used by prerender.js
-├── index.html                 # HTML shell: meta tags, theme script
+├── index.html                 # HTML shell and meta tags
 ├── vercel.json                # Vercel build settings and security headers
 └── vite.config.js
 ```
@@ -200,7 +200,7 @@ Each project card shows either a **real screenshot** or, when no screenshot exis
 
 `vercel.json` sends a strict **Content-Security-Policy** (scripts only from this site, plus Trusted Types), together with `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Resource-Policy`. Hashed files in `/assets/` are cached for a year.
 
-- **The inline theme script in `index.html` is allowed by its SHA-256 hash.** If you edit that script, the build fails and prints the new hash. Copy it into the `script-src` value in `vercel.json`.
+- **No inline scripts are allowed.** If you ever add an inline `<script>` to `index.html`, the build fails and prints the SHA-256 hash to add to `script-src` in `vercel.json`.
 - `Cross-Origin-Opener-Policy` is intentionally not set. It breaks Lighthouse's page-load trace (`NO_NAVSTART`), and this static site has no cross-window data to protect.
 - The CSP blocks Vercel's preview toolbar on preview deployments. Production is unaffected.
 

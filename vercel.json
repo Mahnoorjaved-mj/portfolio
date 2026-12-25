@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/(og-image.png|apple-touch-icon.png|favicon.svg)",
+      "source": "/(og-image.png|apple-touch-icon.png|favicon.svg|icon-192.png|icon-512.png|site.webmanifest)",
       "headers": [{ "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" }]
     },
     {

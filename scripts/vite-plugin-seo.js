@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 /**
  * Build-time SEO and hardening for the single-page portfolio:
  * - replaces __SITE_URL__ in index.html (Open Graph needs absolute URLs)
- * - injects JSON-LD `Person` structured data and a canonical link
+ * - injects JSON-LD structured data (WebSite, ProfilePage, Person) and a canonical link
  * - emits robots.txt and sitemap.xml
  * - preloads the hero heading font (the LCP element)
  * - fails the build if an inline script's hash is missing from the CSP in vercel.json
@@ -12,21 +12,56 @@ import { readFileSync } from 'node:fs'
  * @param {{ siteUrl: string, content: typeof import('../src/data/content.js') }} options
  */
 export default function seoPlugin({ siteUrl, content }) {
-  const { profile, contact, education, skills } = content
+  const { profile, contact, education, skills, certifications, awards } = content
   const url = siteUrl ? `${siteUrl}/` : ''
+  const id = (name) => `${url}#${name}`
 
+  // Linked structured data: a ProfilePage about the Person, on the WebSite. All facts come from content.js.
   const person = {
-    '@context': 'https://schema.org',
     '@type': 'Person',
+    ...(url && { '@id': id('person'), url, image: `${siteUrl}/og-image.png` }),
     name: profile.name,
     jobTitle: profile.headline,
     description: profile.summary,
     email: `mailto:${contact.email}`,
-    ...(url && { url, image: `${siteUrl}/og-image.png` }),
     address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
     affiliation: education.map((entry) => ({ '@type': 'CollegeOrUniversity', name: entry.school })),
     knowsAbout: skills.groups.flatMap((group) => group.items),
+    award: awards.map((a) => `${a.title} (${a.date})`),
+    hasCredential: certifications.map((c) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: c.title,
+      credentialCategory: 'certificate',
+      recognizedBy: { '@type': 'Organization', name: 'Microsoft' },
+      ...(c.verifyUrl && { url: c.verifyUrl }),
+    })),
     sameAs: [contact.linkedin, contact.github],
+  }
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': url
+      ? [
+          {
+            '@type': 'WebSite',
+            '@id': id('website'),
+            url,
+            name: profile.name,
+            inLanguage: 'en',
+            publisher: { '@id': id('person') },
+          },
+          {
+            '@type': 'ProfilePage',
+            '@id': id('profile'),
+            url,
+            name: `${profile.name} | ${profile.headline}`,
+            inLanguage: 'en',
+            isPartOf: { '@id': id('website') },
+            mainEntity: { '@id': id('person') },
+            dateModified: new Date().toISOString(),
+          },
+          person,
+        ]
+      : [person],
   }
 
   let isBuild = false
@@ -50,7 +85,7 @@ export default function seoPlugin({ siteUrl, content }) {
             {
               tag: 'script',
               attrs: { type: 'application/ld+json' },
-              children: JSON.stringify(person).replace(/</g, '\\u003c'),
+              children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
               injectTo: 'head',
             },
           ]

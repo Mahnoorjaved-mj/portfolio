@@ -139,7 +139,9 @@ export const projects = [
       'Built the ETL pipeline and delivered dual reporting: an interactive React dashboard plus an executive Power BI report (.pbix).',
     ],
     github: 'https://github.com/Mahnoorjaved-mj/MarketLens',
-    live: 'https://market-lens-sigma-eight.vercel.app',
+    // The demo at https://market-lens-sigma-eight.vercel.app currently returns 404 (deployment not found).
+    // Put the URL back here once MarketLens is redeployed to show the Live demo button again.
+    live: '',
     featured: true,
     image: '',
     cover: 'marketlens',

@@ -85,10 +85,12 @@ npm run preview
 .
 ├── .github/workflows/ci.yml   # Lint, format check and build on every push / PR
 ├── public/                    # Copied as-is to the site root
-│   ├── favicon.svg
-│   ├── apple-touch-icon.png
+│   ├── favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png
+│   ├── site.webmanifest       # App name and icons
 │   ├── og-image.png           # Social preview image (1200×630)
-│   └── Mahnoor_Javed_CV.pdf   # ← add this (see "Adding your CV")
+│   ├── 404.html               # Branded "page not found" (noindex)
+│   ├── googlefde93dfc22c716fa.html  # Google Search Console verification (keep)
+│   └── Mahnoor_Javed_CV.pdf   # Download CV file
 ├── scripts/
 │   ├── prerender.js           # Injects the rendered app into dist/index.html
 │   └── vite-plugin-seo.js     # JSON-LD, canonical, robots, sitemap, font preload, CSP check
@@ -189,12 +191,32 @@ Each project card shows either a **real screenshot** or, when no screenshot exis
 
 ## SEO and social previews
 
-- The SEO tags are generated at build time from `index.html` and `src/data/content.js`. The site URL comes from `site.url` in `content.js` (currently `https://mahnoorjaved.vercel.app`).
-- After the first deploy:
-  1. Check the link preview with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and paste your URL.
-  2. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://<your-domain>/sitemap.xml`.
-  3. Run [PageSpeed Insights](https://pagespeed.web.dev/) on the live URL.
-- To change the social preview image, replace `public/og-image.png` (1200 × 630 px).
+Everything is generated at build time from `index.html` and `src/data/content.js`. The site URL comes from `site.url` in `content.js` (currently `https://mahnoorjaved.vercel.app`).
+
+**What the site ships**
+
+- Title (51 characters) and meta description (157 characters), so neither is cut off in Google results
+- `robots` meta allowing large image previews, a canonical URL, `robots.txt` and a dated `sitemap.xml`
+- Open Graph and Twitter card tags with a 1200 × 630 preview image (`public/og-image.png`)
+- JSON-LD structured data: a `ProfilePage` whose main entity is a `Person` (job title, skills, university, award, the Microsoft credential with its verify link, LinkedIn and GitHub), linked to a `WebSite`
+- Prerendered HTML, so crawlers see all content without running JavaScript
+- Favicon, Apple touch icon, a web app manifest with 192/512 px icons, and a branded `404.html` (marked `noindex`)
+
+**Google Search Console**
+
+The verification file `public/googlefde93dfc22c716fa.html` is deployed at the site root. Keep it there: removing it un-verifies the property.
+
+1. In [Search Console](https://search.google.com/search-console), open the `https://mahnoorjaved.vercel.app/` property and click **Verify** (HTML file method).
+2. Go to **Sitemaps**, enter `sitemap.xml` and click **Submit**.
+3. Go to **URL inspection**, paste `https://mahnoorjaved.vercel.app/` and click **Request indexing**.
+
+Google usually shows a new site within a few days to a couple of weeks.
+
+**Other checks after deploying**
+
+- Link preview: [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
+- Structured data: [Rich Results Test](https://search.google.com/test/rich-results)
+- Speed: [PageSpeed Insights](https://pagespeed.web.dev/)
 
 ## Security headers
 
